@@ -9,6 +9,7 @@ meetingCadence: "2nd Tuesday of each month, 7:00pm"
 meetingKind: meeting
 defaultPlace: community-center
 defaultVideoLink: "https://zoom.us/j/82796920861"
+videoNote: "Meeting ID 827 9692 0861 · Passcode 30316"
 roles:
   - role: President
     person: Marinangeles Gutiérrez Rivera

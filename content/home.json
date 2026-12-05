@@ -1,43 +1,53 @@
 {
-  "_about": "Hand-curated home page content. 'archive' rotates one item per day. 'openCalls' shows only items whose months include the current month (1-12; omit for all year). Images can be a URL or 'page:<slug>' / 'program:<slug>' to borrow that record's hero.",
+  "_about": "Hand-curated home page content. 'archive' is the photo stack on the home page, newest first; captions are the gallery's own label on the old site. 'openCalls' shows only items whose months include the current month (1-12; omit for all year). Images can be a URL or 'page:<slug>' / 'program:<slug>' to borrow that record's hero.",
   "archive": [
     {
-      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550545660668-L15VBRRID5I8OESQQTLP/photos.medleyphoto.4302967.jpg?format=1000w",
-      "caption": "Cabbagetown in the 1970s, a few years before the Fulton Bag and Cotton Mill closed for good in 1977.",
-      "credit": "John Spink, AJC",
-      "link": "/neighborhood/history",
-      "linkLabel": "The mill village story"
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1794186681979-Q7KATFFFFHV712H9BWFT/IMG_5980.JPG?format=1000w",
+      "caption": "Chomp & Stomp kids' tent, November 2026",
+      "link": "/playscapes",
+      "linkLabel": "Playscapes"
     },
     {
-      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550638481957-PLPH36IC94C921BTK819/photos.medleyphoto.4302966.jpg?format=1000w",
-      "caption": "Where did the name come from? Cabbage wagons at the mill gates, front-yard gardens, or a spilled truckload. Neighbors still argue.",
-      "credit": "John Spink, AJC",
-      "link": "/neighborhood/history",
-      "linkLabel": "Three versions of the story"
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1788747213984-3B3XE5JYNV690F5X75Z5/2D7A6000.jpg?format=1000w",
+      "caption": "Sunset Social, August 2026",
+      "link": "/playscapes",
+      "linkLabel": "Playscapes"
+    },
+    {
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1788747151791-UZVAVMBW8H1BEYA64BJ7/2D7A5978.jpg?format=1000w",
+      "caption": "Sunset Social, August 2026",
+      "link": "/playscapes",
+      "linkLabel": "Playscapes"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/65b275de-a089-421a-bed2-56553768b6ca/JBMA+Groundbreaking+2026-06-09.jpg?format=1000w",
-      "caption": "June 9, 2026: neighbors break ground on the Joyce Brookshire Amphitheatre in Cabbagetown Park.",
-      "link": "/neighborhood/joyce-brookshire",
-      "linkLabel": "Who was Joyce Brookshire?"
+      "caption": "Amphitheatre groundbreaking, June 9, 2026",
+      "link": "/amphitheatre",
+      "linkLabel": "The amphitheatre"
     },
     {
-      "image": "page:krog",
-      "caption": "The Krog Street Tunnel, repainted so often that no two visits look the same.",
-      "link": "/neighborhood/krog",
-      "linkLabel": "All things Krog"
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1772070596534-7CC7H5KNH2MIRW5OEQIB/IMG_2027.jpeg?format=1000w",
+      "caption": "Kids Fun Run, February 2026",
+      "link": "/playscapes",
+      "linkLabel": "Playscapes"
     },
     {
-      "image": "page:park",
-      "caption": "Cabbagetown Park used to be a closed school lot. Neighbors turned it into the park.",
-      "link": "/neighborhood/park",
-      "linkLabel": "How the park happened"
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1772070592398-FY3NFUF2W8CMZ0NBINR0/IMG_7088.jpeg?format=1000w",
+      "caption": "Kids Fun Run, February 2026",
+      "link": "/playscapes",
+      "linkLabel": "Playscapes"
     },
     {
-      "image": "program:forward-warrior",
-      "caption": "One Saturday every September, dozens of artists paint the walls of Wylie Street live.",
-      "link": "/programs/forward-warrior",
-      "linkLabel": "About Forward Warrior"
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550545660668-L15VBRRID5I8OESQQTLP/photos.medleyphoto.4302967.jpg?format=1000w",
+      "caption": "A view of the neighborhood from the 1970s. Courtesy John Spink, AJC",
+      "link": "/neighborhood/history",
+      "linkLabel": "A brief history"
+    },
+    {
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550638481957-PLPH36IC94C921BTK819/photos.medleyphoto.4302966.jpg?format=1000w",
+      "caption": "A view of the neighborhood from the 1970s. Courtesy John Spink, AJC",
+      "link": "/neighborhood/history",
+      "linkLabel": "A brief history"
     }
   ],
   "openCalls": [
@@ -116,6 +126,17 @@
     {
       "label": "Get here by transit, or park",
       "link": "/neighborhood/transit"
+    }
+  ],
+  "intro": "Cabbagetown is a neighborhood on the east side of Atlanta, Georgia, United States, abutting historic Oakland Cemetery. It includes the Cabbagetown District, a historic district listed on the U.S. National Register of Historic Places.",
+  "calendars": [
+    {
+      "label": "Social events",
+      "url": "https://calendar.google.com/calendar/u/3?cid=Y183YzQ0OWZmYmZjNmJjMDc3ZDJhYTI1MGY3M2ZiZGU3ZDFmNTNiNjAxYTg1ZTgyMjI0NjY0MzAzZGE3ZjcwYzVlQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20"
+    },
+    {
+      "label": "Meetings",
+      "url": "https://calendar.google.com/calendar/u/3?cid=Y18xZWVkOWY2ZjQ3OWFlMTNhNTRiZGZhMTkzZDkxMmJjOGRmYmQyZjE4MWIwNTU1MmZiYTEyNTQyMTA5N2FlZjAwQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20"
     }
   ]
 }

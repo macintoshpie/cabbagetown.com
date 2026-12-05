@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EventRow } from '../components/bits'
-import { events, festivals, fmtDate, fmtMonth, lastHeld, now, upcoming } from '../content'
+import { events, festivals, fmtDate, fmtMonth, home, lastHeld, now, upcoming } from '../content'
 
 export default function WhatsOn() {
   const [filter, setFilter] = useState<'all' | 'org' | 'meeting'>('org')
@@ -25,6 +25,9 @@ export default function WhatsOn() {
   return (
     <>
       <h1>Events</h1>
+      {home.calendars && home.calendars.length > 0 && (
+        <p className="muted">Subscribe in your own calendar: {home.calendars.map((c, i) => <span key={c.url}>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noreferrer">{c.label}</a></span>)}</p>
+      )}
       <div className="toolbar">
         <div className="month-nav">
           <button onClick={() => setMonthOffset(m => (m ?? 0) - 1)} aria-label="Previous month">‹</button>

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
-import { organizations, page } from '../content'
+import { home, organizations, page } from '../content'
 import Tuner from './Tuner'
 
 const LOGO = 'https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550543095994-61VJMQWVJUTRWTSGIZ5L/cabbagetown-header-logo.png?format=750w'
@@ -69,6 +69,7 @@ export default function Layout() {
         <div className="footer-inner">
           <div className="footer-who">
             <strong>Cabbagetown, Atlanta</strong>
+            {home.intro && <p>{home.intro}</p>}
             <p>
               This site is shared by {shared.map((o, i) => (
                 <span key={o.slug}>{i > 0 && (i === shared.length - 1 ? ' and ' : ', ')}<Link to={`/organizations/${o.slug}`}>{o.name}</Link></span>

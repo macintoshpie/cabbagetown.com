@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { Attribution, LinkButtons, Prose } from '../components/bits'
-import { events, fmtDate, fmtTime, postsFor, venue, videoLink } from '../content'
+import { events, fmtDate, fmtTime, postsFor, venue, videoLink, videoNote } from '../content'
 import NotFound from './NotFound'
 
 export default function EventPage() {
@@ -22,6 +22,7 @@ export default function EventPage() {
       </div>
       {(v || e.placeText) && <div className="meta">{v ? (v.page ? <Link to={`/neighborhood/${v.page}`}>{v.name}</Link> : v.name) : e.placeText}{v?.address && <span className="muted"> · {v.address}</span>}</div>}
       <LinkButtons links={links} />
+      {videoNote(e) && <p className="muted small">{videoNote(e)}</p>}
       {agenda && <p className="callout">Agenda for this meeting: <Link to={`/posts/${agenda.slug}`}>{agenda.title}</Link></p>}
       <div className="event-layout">
         {e.image && <img className="event-image" src={e.image} alt="" />}

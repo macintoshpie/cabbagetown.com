@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { EventRow, Section } from '../components/bits'
-import { fmtDate, fmtTime, nextMeeting, organizations, posts, upcoming, venue, videoLink } from '../content'
+import { fmtDate, fmtTime, home, nextMeeting, organizations, posts, upcoming, venue, videoLink } from '../content'
 
 const WHO: Record<string, string> = {
   cnia: 'Zoning, permits, licenses, neighborhood business. Everyone who lives here is a member.',
@@ -14,6 +14,7 @@ export default function Meetings() {
   const orgs = organizations.filter(o => o.meetingCadence)
   const agenda = posts.find(p => p.kind === 'agenda')
   const docs = posts.filter(p => p.kind === 'report' || p.kind === 'document')
+  const meetingsCal = home.calendars?.find(c => c.label === 'Meetings')
   const fresh = agenda && (Date.now() - new Date(agenda.date).getTime()) < 60 * 864e5
   return (
     <>
@@ -29,7 +30,7 @@ export default function Meetings() {
                   {e ? <><strong>{fmtDate(e.start, { weekday: 'short', month: 'short', day: 'numeric' })}, {fmtTime(e.start)}</strong><span>{venue(e.place)?.name ?? e.placeText}</span></>
                     : <><strong>{o.meetingCadence}</strong><span>Next date not posted</span></>}
                 </td>
-                <td>{link && <a className="btn btn-small btn-outline" href={link} target="_blank" rel="noreferrer">Join online</a>}</td>
+                <td>{link && <a className="btn btn-small btn-outline" href={link} target="_blank" rel="noreferrer">Join online</a>}{link && link === o.defaultVideoLink && o.videoNote && <span>{o.videoNote}</span>}</td>
               </tr>
             )
           })}
@@ -37,7 +38,7 @@ export default function Meetings() {
       </table>
       <p>
         {fresh && agenda ? <><Link to={`/posts/${agenda.slug}`}>{agenda.title}</Link> · </> : null}
-        <Link to="/agendas">Past CNIA agendas</Link> · <Link to="/organizations/cnia">CNIA officers</Link> · <Link to="/get-involved">Register to vote at CNIA</Link>
+        <Link to="/agendas">Past CNIA agendas</Link> · <Link to="/organizations/cnia">CNIA officers</Link> · <Link to="/get-involved">Register to vote at CNIA</Link>{meetingsCal && <> · <a href={meetingsCal.url} target="_blank" rel="noreferrer">Subscribe to the meetings calendar</a></>}
       </p>
       <Section title="Who's who">
         <p>Three volunteer groups run things. <strong><Link to="/organizations/cnia">CNIA</Link></strong> is the civic association. <strong><Link to="/organizations/cabbagetown-initiative">Cabbagetown Initiative</Link></strong> is the nonprofit that runs the park, Community Center, and events. <strong><Link to="/organizations/focc">Friends of Cabbagetown</Link></strong> are its monthly donors.</p>

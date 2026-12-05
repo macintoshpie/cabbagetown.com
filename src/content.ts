@@ -6,7 +6,7 @@ export interface Attachment { label: string; url: string }
 export interface Venue { slug: string; name: string; address: string; page: string | null }
 export interface Organization {
   slug: string; name: string; shortName: string; kind: string; parent: string | null; blurb: string; body: string
-  meetingCadence: string; defaultPlace: string | null; defaultVideoLink: string
+  meetingCadence: string; defaultPlace: string | null; defaultVideoLink: string; videoNote?: string
   roles: { role: string; person: string; email: string }[]; links: Link[]
 }
 export interface Program {
@@ -28,6 +28,10 @@ export interface Home {
   archive: { image: string; caption: string; credit?: string; link: string; linkLabel: string }[]
   openCalls: { who: string; what: string; link: string; months?: number[] }[]
   resources: { label: string; link: string }[]
+  /** What and where Cabbagetown is, in the old site's own words. */
+  intro?: string
+  /** Calendars a neighbor can subscribe to. */
+  calendars?: { label: string; url: string }[]
 }
 
 const data = bundle as unknown as {
@@ -115,3 +119,5 @@ export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { weekda
 export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).replace(':00', '')
 export const fmtMonth = (iso: string) => new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', year: 'numeric' })
 export const videoLink = (e: Event) => e.links.find(l => l.kind === 'video-call')?.url || (e.organization ? org(e.organization)?.defaultVideoLink : '') || ''
+/** What you need besides the link to get into an online meeting: an ID or passcode. Only when the event uses its group's usual link. */
+export const videoNote = (e: Event) => { const o = org(e.organization); return o?.videoNote && videoLink(e) === o.defaultVideoLink ? o.videoNote : '' }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Event, fmtDate, fmtMonth, fmtTime, home, now, organizations, page, posts, program, programHref, programs, upcoming, venue, videoLink,
+  Event, fmtDate, fmtMonth, fmtTime, home, now, organizations, page, posts, program, programHref, programs, upcoming, venue, videoLink, videoNote,
 } from '../content'
 import './home.css'
 
@@ -52,6 +52,7 @@ function EventDetail({ e }: { e: Event }) {
           <div className="hm-facts">{where(e)}{host && ` · ${host.shortName}`}</div>
           {first && <p className="hm-desc">{first}</p>}
           {join && daysAway(e.start) > 0 && <p className="hm-desc">You can join online on the day.</p>}
+          {join && daysAway(e.start) === 0 && videoNote(e) && <p className="hm-desc">{videoNote(e)}</p>}
         </div>
         {img && <img src={img} alt="" />}
       </div>
@@ -185,7 +186,7 @@ function Archive() {
   }
   return (
     <section className="hm-obj hm-archive">
-      <h2 className="hm-title">From the archive</h2>
+      <h2 className="hm-title">Photos</h2>
       <div className="hm-body">
         <div className="hm-stack" onClick={() => go(1)}>
           {items.map((a, k) => (
