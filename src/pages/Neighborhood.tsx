@@ -38,7 +38,7 @@ export default function Neighborhood() {
 
       {building.length > 0 && (
         <section className="hm-obj nb-built">
-          <h2 className="hm-title">Being built</h2>
+          <h2 className="hm-title">In the works</h2>
           <ul className="nb-projects">
             {building.map(p => {
               const latest = posts.find(u => u.programs.includes(p.slug))

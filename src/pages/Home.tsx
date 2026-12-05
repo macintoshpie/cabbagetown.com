@@ -59,7 +59,6 @@ function EventDetail({ e }: { e: Event }) {
         {join && daysAway(e.start) === 0 && <a className="hm-primary" href={join} target="_blank" rel="noreferrer">Join online</a>}
         <Link to={`/events/${e.slug}`}>Full details</Link>
         <a href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>
-        {e.kind === 'meeting' && e.organization === 'cnia' && <Link to="/agendas">Past agendas</Link>}
       </div>
     </div>
   )
@@ -131,7 +130,7 @@ function Paper() {
   const pick = (wantOld: boolean) => (e: React.MouseEvent) => { if (oldFront !== wantOld) { e.preventDefault(); setOldFront(wantOld) } }
   return (
     <section className="hm-obj hm-paper">
-      <h2 className="hm-title">The paper</h2>
+      <h2 className="hm-title">Cabbagetown Neighbor</h2>
       <div className="hm-body">
         <div className="hm-paper-row">
           <div className="hm-covers">
@@ -144,7 +143,7 @@ function Paper() {
           </div>
           <div className="hm-paper-words">
             <div className="hm-paper-title">{fmtMonth(shown.date)}</div>
-            <div className="hm-paper-sub">{shown === current ? 'This month' : `${years} years ago`}</div>
+            <div className="hm-paper-sub">{shown !== current ? `${years} years ago` : current.date.slice(0, 7) === now().toISOString().slice(0, 7) ? 'This month' : 'Latest issue'}</div>
             <a className="hm-read" href={pdf(shown)} target="_blank" rel="noreferrer">Read it</a>
           </div>
         </div>
@@ -164,39 +163,39 @@ function Arrows({ label, onLeft, onRight }: { label: string; onLeft: () => void;
   )
 }
 
-// A stack of prints. Right slides the top one off to the right; left brings the last one back.
+// A stack of prints. Next sends the top print out to the right and round to the back; previous is the same move run backwards.
+// The index changes on the tap itself, so the caption, count and link never wait for the motion, and fast taps just overlap.
+const STACK = ['rotate(-1.5deg)', 'rotate(2.5deg) translate(8px, 5px)', 'rotate(-4deg) translate(-6px, 7px)', 'rotate(-4deg) translate(-6px, 7px)'] // matches .hm-print[data-pos] in home.css
 function Archive() {
   const items = home.archive.map(a => ({ ...a, image: resolveImage(a.image) })).filter(a => a.image)
   const n = items.length
   const [i, setI] = useState(0)
-  const [away, setAway] = useState<{ k: number; snap: boolean } | null>(null)
-  const timer = useRef<number>()
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  useEffect(() => {
-    if (!away?.snap) return
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAway(null)))
-    return () => cancelAnimationFrame(id)
-  }, [away])
+  const cards = useRef<(HTMLDivElement | null)[]>([])
   if (!n) return null
-  const right = () => {
-    if (away) return
-    setAway({ k: i, snap: false })
-    timer.current = window.setTimeout(() => { setI(wrap(i + 1, n)); setAway(null) }, 230)
+  const go = (dir: 1 | -1) => {
+    const next = wrap(i + dir, n)
+    const el = cards.current[dir === 1 ? i : next] // the print that travels between the top and the back
+    if (el?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const top = { transform: STACK[0], zIndex: 9 }, back = { transform: STACK[Math.min(n - 1, 3)], zIndex: 0 }
+      const out = 'translateX(104%) rotate(10deg)'
+      const path = [top, { transform: out, zIndex: 9, offset: .5 }, { transform: out, zIndex: 0, offset: .51 }, back]
+      el.animate(dir === 1 ? path : [back, { transform: out, zIndex: 0, offset: .49 }, { transform: out, zIndex: 9, offset: .5 }, top], { duration: 260, easing: 'cubic-bezier(.4,0,.3,1)' })
+    }
+    setI(next)
   }
-  const left = () => { if (away) return; const k = wrap(i - 1, n); setI(k); setAway({ k, snap: true }) }
   return (
     <section className="hm-obj hm-archive">
       <h2 className="hm-title">From the archive</h2>
       <div className="hm-body">
-        <div className="hm-stack" onClick={right}>
+        <div className="hm-stack" onClick={() => go(1)}>
           {items.map((a, k) => (
-            <div key={a.image} className={`hm-print ${away?.k === k ? 'hm-away' : ''} ${away?.k === k && away.snap ? 'hm-snap' : ''}`} data-pos={Math.min(wrap(k - i, n), 3)}>
+            <div key={a.image} ref={el => { cards.current[k] = el }} className="hm-print" data-pos={Math.min(wrap(k - i, n), 3)}>
               <img src={a.image} alt="" loading={k ? 'lazy' : undefined} />
-              <span>{a.caption}</span>
             </div>
           ))}
         </div>
-        <Arrows label={`${i + 1} of ${n}`} onLeft={left} onRight={right} />
+        <p className="hm-cap">{items[i].caption}</p>
+        <Arrows label={`${i + 1} of ${n}`} onLeft={() => go(-1)} onRight={() => go(1)} />
       </div>
       <div className="hm-edge"><Link to={items[i].link}>{items[i].linkLabel} <span>→</span></Link></div>
     </section>
@@ -212,7 +211,7 @@ function RightNow() {
   if (!list.length) return null
   return (
     <section className="hm-obj hm-now">
-      <h2 className="hm-title">Right now</h2>
+      <h2 className="hm-title">In the works</h2>
       <ul className="hm-body">
         {list.map(p => {
           const latest = posts.find(u => u.programs.includes(p.slug)) // newest first
