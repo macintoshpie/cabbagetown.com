@@ -135,18 +135,18 @@ a.card:hover { text-decoration: none; border-color: var(--gold); }
 .prose.legacy img { max-height: 480px; width: auto; }
 .prose table { border-collapse: collapse; } .prose td, .prose th { border: 1px solid var(--rule); padding: .3rem .5rem; }
 
-/* footer: one dark object that closes every page. Who runs the site, the sign-up, and the off-site links. */
-.footer { padding: 3.5rem 16px 16px; }
-.footer-inner { max-width: 1128px; margin: 0 auto; background: var(--green-deep); color: #fff; border-radius: 28px; padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; align-items: start; }
+/* footer: one dark object that closes every page. Who runs the site, the sign-up, and the links. Same scale as the home page. */
+.footer { padding: var(--s-8) var(--s-4) var(--s-4); }
+.footer-inner { max-width: 1128px; margin: 0 auto; background: var(--green-deep); color: #fff; border-radius: var(--r); padding: var(--s-8) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8) var(--s-12); align-items: start; }
 .footer a { color: inherit; }
-.footer-who strong { font: 700 26px/1.1 var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); display: block; }
-.footer-who p { margin: 10px 0 0; font-size: .95rem; opacity: .85; max-width: 44ch; } .footer-who a { text-decoration: underline; text-underline-offset: 3px; }
-.footer-signup { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 500; }
-.footer-signup a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 14px; background: var(--yellow); color: var(--ink); font-weight: 600; }
-.footer-links { list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 2px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: .95rem; }
+.footer-who strong { font: 700 var(--t-xl)/1.1 var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); display: block; }
+.footer-who p { margin: var(--s-3) 0 0; font-size: var(--t-sm); opacity: .85; max-width: 46ch; } .footer-who a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-signup { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font-weight: 500; }
+.footer-signup a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-m); background: var(--yellow); color: var(--ink); font-weight: 600; }
+.footer-links { list-style: none; margin: var(--s-5) 0 0; padding: var(--s-4) 0 0; border-top: 2px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-weight: 600; font-size: var(--t-sm); }
 .footer-links a:hover { text-decoration: underline; }
-.footer-links + .footer-links { margin-top: 14px; padding-top: 0; border-top: 0; font-weight: 500; opacity: .85; }
-@media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; padding: 22px 20px; border-radius: 22px; } .footer-signup { flex-direction: column; align-items: flex-start; gap: 12px; } }
+.footer-links + .footer-links { margin-top: var(--s-3); padding-top: 0; border-top: 0; font-weight: 500; opacity: .85; }
+@media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; padding: var(--s-6) var(--pad); gap: var(--s-6); } .footer-signup { flex-direction: column; align-items: flex-start; gap: var(--s-3); } }
 
 /* overflow safety */
 .prose, .prose p, .prose li, .roles td, .roles th, .card, .event-body { overflow-wrap: anywhere; }

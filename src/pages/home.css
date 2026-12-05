@@ -1,45 +1,48 @@
-/* Home page: flat-color objects. Ported from research/mockups/home-crit.html. */
-.hm { --spring: cubic-bezier(.3,1.25,.5,1); --r: 28px; color: var(--ink); font-family: var(--text); line-height: 1.45; }
-.main:has(.hm) { max-width: 1160px; padding-top: 1rem; }
+/* Home page: flat-colour objects. Every size, gap and corner comes from the scale in theme.css. */
+.hm { color: var(--ink); font-family: var(--text); line-height: 1.45; }
+.main:has(.hm) { max-width: 1160px; padding-top: var(--s-3); padding-bottom: 0; } /* header to first block = the gap between blocks */
+@media (max-width: 640px) { .main:has(.hm) { padding-top: var(--s-4); } }
 .hm a { color: inherit; } .hm a:hover { text-decoration: none; }
-.hm h2, .hm h3, .hm-next-date, .hm-next-title, .hm-t, .hm-day b, .hm-paper-title { font-family: var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); margin: 0; }
+.hm h2, .hm h3, .hm-t, .hm-day b, .hm-paper-title { font-family: var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); margin: 0; }
 .hm a:focus-visible, .hm button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.hm-stage { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: start; }
+.hm-stage { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-5); align-items: start; }
+
 /* every object: a rounded block in its own colour, title inside at the top, the way out as its bottom edge */
 .hm-obj { border-radius: var(--r); background: var(--bg); position: relative; display: flex; flex-direction: column; min-width: 0; }
-.hm-title { padding: 24px 26px 0; font-size: 28px !important; }
-.hm-body { padding: 26px; flex: 1; }
-.hm-label { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
-.hm-obj h2 { font-size: 30px; font-weight: 700; }
-
-/* every object's one primary action is its bottom edge */
+.hm-title { padding: var(--s-6) var(--pad) 0; font-size: var(--t-xl); font-weight: 700; line-height: 1.15; }
+/* under a title, the first thing you see starts 24px down. Blocks whose first item has its own inset or overhang adjust for it. */
+.hm-body { padding: var(--s-6) var(--pad) var(--pad); flex: 1; }
 .hm-edge { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-radius: 0 0 var(--r) var(--r); overflow: hidden; }
-.hm-edge a { padding: 17px 26px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; background: rgba(23,38,27,.07); transition: background .12s; }
+.hm-edge a { padding: var(--s-4) var(--pad); font-weight: 600; display: flex; justify-content: space-between; gap: var(--s-2); white-space: nowrap; background: rgba(23,38,27,.07); transition: background .12s; }
 .hm-edge a:hover { background: rgba(23,38,27,.13); }
 
-/* left and right arrows; both loop */
-.hm-time { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; font-weight: 600; }
-.hm-pos { opacity: .7; margin-right: auto; }
-.hm-time button { border: 0; background: rgba(255,255,255,.6); width: 38px; height: 38px; border-radius: 50%; font-size: 17px; cursor: pointer; color: inherit; }
-.hm-time button:hover { background: var(--card); }
+/* one button: used for every action inside a block */
+.hm-detail-acts a, .hm-now-acts a, .hm-read { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-m); font-weight: 600; text-decoration: none; transition: scale .2s var(--spring); }
+.hm-detail-acts a:active, .hm-now-acts a:active, .hm-read:active { scale: .96; }
+.hm-detail-acts, .hm-now-acts { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-top: var(--s-4); }
 
-/* What's on: one list; the row you pick grows into the card */
-.hm-cal { grid-column: 1 / 13; --bg: var(--green); }
-.hm-body { padding-top: 16px; }
-.hm-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.hm-events li { border-radius: 22px; transition: background .25s, color .25s; }
-.hm-row { display: grid; grid-template-columns: 62px 1fr auto; gap: 16px; align-items: center; width: 100%; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; padding: 8px 18px 8px 8px; border-radius: 22px; }
+/* left and right arrows; both loop */
+.hm-time { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-3); font-size: var(--t-sm); font-weight: 600; }
+.hm-pos { opacity: .7; margin-right: auto; }
+.hm-time button { border: 0; background: var(--card); width: 40px; height: 40px; border-radius: 50%; font-size: var(--t-md); cursor: pointer; color: inherit; }
+
+/* Coming up: one list; the row you pick grows into the card */
+.hm-cal { grid-column: 1 / 13; --bg: var(--green); --tile: 64px; }
+.hm-cal .hm-body { padding: var(--s-4) var(--s-4) var(--pad); } /* rows carry 8px of their own */
+.hm-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.hm-events li { position: relative; border-radius: var(--r-l); transition: background .25s, color .25s; }
+.hm-row { display: grid; grid-template-columns: var(--tile) 1fr auto; gap: var(--s-4); align-items: center; width: 100%; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--r-l); }
 .hm-row:hover { background: rgba(255,255,255,.5); }
-.hm-day { width: 62px; height: 62px; border-radius: 18px; background: var(--card); color: var(--ink); display: grid; place-content: center; text-align: center; line-height: 1; }
-.hm-day small { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
-.hm-day b { font-size: 26px; font-weight: 700; line-height: 1; margin-top: 3px !important; display: block; }
+.hm-day { width: var(--tile); height: var(--tile); border-radius: var(--r-m); background: var(--card); color: var(--ink); display: grid; place-content: center; text-align: center; line-height: 1; }
+.hm-day small { font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.hm-day b { font-size: var(--t-xl); font-weight: 700; line-height: 1; margin-top: 2px; display: block; }
 /* the name scales, so it never re-wraps; max-width leaves room for the scaled size */
-.hm-t { font-size: 21px; font-weight: 600; line-height: 1.2; display: block; max-width: 70%; transform-origin: 0 50%; transition: scale .3s var(--spring), margin .3s var(--spring); }
-.hm-m { color: var(--soft); font-size: 15px; display: block; } .hm-to { opacity: 0; transition: opacity .25s; } .hm-open .hm-to { opacity: 1; }
-.hm-none { margin: 6px 8px 10px; font-size: 18px; }
-.hm-chev { font-size: 26px; line-height: 1; opacity: .5; transition: opacity .2s; }
-.hm-far { display: block; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green-deep); }
+.hm-t { font-size: var(--t-lg); font-weight: 600; line-height: 1.2; display: block; max-width: 70%; transform-origin: 0 50%; transition: scale .3s var(--spring), margin .3s var(--spring); }
+.hm-m { color: var(--soft); font-size: var(--t-sm); display: block; } .hm-to { opacity: 0; transition: opacity .25s; } .hm-open .hm-to { opacity: 1; }
+.hm-none { margin: var(--s-2); font-size: var(--t-md); }
+.hm-chev { font-size: var(--t-xl); line-height: 1; opacity: .5; transition: opacity .2s; }
+.hm-far { display: block; font-size: var(--t-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green-deep); }
 .hm-events li.hm-open { background: var(--card); }
 .hm-open .hm-day { background: var(--green); }
 /* dark is kept for today */
@@ -47,136 +50,156 @@
 .hm-today .hm-day { background: var(--card); } .hm-today .hm-far { color: var(--yellow); } .hm-today .hm-m { color: inherit; opacity: .8; }
 .hm-today .hm-row:hover { background: none; }
 .hm .hm-today a:focus-visible, .hm .hm-today button:focus-visible { outline-color: #fff; }
-.hm-open .hm-row { cursor: default; } .hm-open .hm-row:hover { background: none; }
-.hm-open .hm-t { scale: 1.4; margin: 7px 0; } .hm-open .hm-chev { opacity: 0; }
+.hm-open .hm-row { cursor: default; align-items: start; } .hm-open .hm-row:hover { background: none; }
+/* an open row is taller than its date tile, so the tile sits at the top, level with the first line of words */
+.hm-open .hm-t { scale: 1.4; margin: var(--s-2) 0; } .hm-open .hm-chev { opacity: 0; }
 .hm-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--spring); }
 .hm-open .hm-more { grid-template-rows: 1fr; }
 /* closed detail is hidden from keyboard and screen readers once it has folded away */
 .hm-more > div { overflow: hidden; visibility: hidden; transition: visibility 0s .35s; } .hm-open .hm-more > div { visibility: visible; transition-delay: 0s; }
 /* the open card is two halves: the words on the left, the poster on the right as a square as tall as the card */
-.hm-events li { position: relative; }
-.hm-poster { position: absolute; top: 8px; bottom: 8px; right: 8px; height: calc(100% - 16px); aspect-ratio: 1; object-fit: cover; border-radius: 16px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
-.hm-open .hm-poster { opacity: 1; visibility: visible; transition: opacity .3s .1s; }
-.hm-detail { padding: 0 22px 20px 86px; max-width: 620px; }
-.hm-detail-main img { display: none; }
-.hm-facts { opacity: .85; } .hm-desc { margin: 10px 0 0; opacity: .85; font-size: 15px; max-width: 46ch; }
-/* actions are buttons, not text links */
-.hm-detail-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
-.hm-detail-acts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--green); font-weight: 600; text-decoration: none; transition: scale .2s var(--spring); }
-.hm-detail-acts a:hover { text-decoration: none; background: var(--green-2); } .hm-detail-acts a:active { scale: .96; }
+.hm-poster { position: absolute; top: var(--s-2); bottom: var(--s-2); right: var(--s-2); height: calc(100% - 2 * var(--s-2)); aspect-ratio: 1; object-position: center; border-radius: var(--r-m); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.hm-open .hm-poster { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s .1s; }
+/* the detail lines up under the title: row inset + tile + gap */
+.hm-detail { padding: 0 var(--s-6) var(--s-5) calc(var(--s-2) + var(--tile) + var(--s-4)); max-width: 620px; }
+.hm-detail-main .zoom { display: none; }
+.hm-facts { opacity: .85; } .hm-desc { margin: var(--s-2) 0 0; opacity: .85; font-size: var(--t-sm); max-width: 46ch; }
+.hm-detail-acts a { background: var(--green); }
+.hm-detail-acts a:hover { background: var(--green-2); }
 .hm-today .hm-detail-acts a { background: rgba(255,255,255,.14); } .hm-today .hm-detail-acts a:hover { background: rgba(255,255,255,.24); }
 .hm-detail-acts a.hm-primary, .hm-detail-acts a.hm-primary:hover { background: var(--yellow); color: var(--ink); }
 @media (max-width: 560px) {
-  .hm-title { font-size: 24px !important; padding: 18px 18px 0; } .hm-edge a { padding: 15px 18px; } .hm-row { grid-template-columns: 54px 1fr auto; gap: 12px; padding-right: 12px; }
-  .hm-day { width: 54px; height: 54px; border-radius: 16px; } .hm-day b { font-size: 22px; } .hm-t { font-size: 18px; max-width: 86%; } .hm-open .hm-t { scale: 1.15; margin: 3px 0; }
+  .hm-cal { --tile: 56px; } .hm-cal .hm-body { padding: var(--s-4) var(--s-2) var(--pad); }
+  .hm-row { gap: var(--s-3); padding-right: var(--s-3); }
+  .hm-day b { font-size: var(--t-lg); } .hm-t { font-size: var(--t-md); max-width: 86%; } .hm-open .hm-t { scale: 1.15; margin: var(--s-1) 0; }
   /* phone: the detail uses the card's full width. Words on the left, picture on the right, buttons sharing rows. */
-  .hm-detail { padding: 6px 16px 16px; } .hm-poster { display: none; }
-  .hm-detail-main { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; }
-  .hm-detail-main img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 14px; }
-  .hm-detail-acts { gap: 6px; margin-top: 14px; } .hm-detail-acts a { flex: 1 1 auto; justify-content: center; padding: 0 12px; font-size: 15px; }
+  .hm-detail { padding: var(--s-2) var(--s-4) var(--s-4); } .hm-poster { display: none; }
+  .hm-detail-main { display: grid; grid-template-columns: 1fr auto; gap: var(--s-4); align-items: start; }
+  .hm-detail-main .zoom { display: block; width: 96px; height: 96px; border-radius: var(--r-m); }
+  .hm-detail-acts a { flex: 1 1 auto; justify-content: center; padding: 0 var(--s-3); }
   .hm-detail-acts a.hm-primary { flex-basis: 100%; }
 }
 
-/* The paper */
-/* the paper and the archive share a row and a height; the project gets the full row below */
+/* Cabbagetown Neighbor: the cover is the block. It shares a row and a height with the photos. */
 .hm-paper { grid-column: 1 / 7; grid-row: 2; --bg: var(--paper); align-self: stretch; }
-.hm-paper .hm-body { padding: 30px 26px 26px; display: flex; align-items: center; }
-.hm-paper-row { display: flex; gap: 30px; align-items: center; }
+.hm-paper .hm-body { display: flex; align-items: center; padding-top: var(--pad); } /* the cover is an object sitting in the middle of its block */
+.hm-paper-row { display: flex; gap: var(--s-6); align-items: center; }
+/* the cover's own sizes are drawn, not spaced: they stay as they are */
 .hm-covers { position: relative; width: 290px; height: 318px; flex: none; }
-.hm-cover { position: absolute; width: 236px; left: 0; top: 6px; aspect-ratio: 8.5/11; background: #fffdf5; border-radius: 5px; padding: 18px 16px; box-shadow: 4px 5px 0 rgba(23,38,27,.18); z-index: 2; transform: rotate(-3deg); cursor: pointer;
+.hm-cover { position: absolute; width: 236px; left: 0; top: 6px; aspect-ratio: 8.5/11; background: #fffdf5; border-radius: var(--r-s); padding: 18px 16px; box-shadow: var(--lift); z-index: 2; transform: rotate(-3deg); cursor: pointer;
   transition: transform .3s var(--spring), left .3s var(--spring), top .3s var(--spring); }
 .hm-cover:not(.hm-back):hover { transform: rotate(-1.5deg) scale(1.02); }
 .hm-cover b { display: block; font: 700 22px/1.05 Georgia, serif; text-align: center; } .hm-cover i { display: block; height: 3px; background: var(--ink); margin: 10px 0; }
 .hm-cover span { display: block; height: 90px; background: #d9d3c2; margin-bottom: 10px; } .hm-cover em { display: block; height: 6px; background: #d9d3c2; margin-bottom: 8px; }
 .hm-cover.hm-old { background: #f1e6c6; }
-.hm-cover:has(img) { padding: 0; } .hm-cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
-.hm-cover small { position: absolute; right: -10px; top: 18px; background: var(--ink); color: #fff; font: 600 13px/1 var(--text); padding: 5px 8px; border-radius: 7px; }
+.hm-cover:has(img) { padding: 0; } .hm-cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-s); }
+.hm-cover small { position: absolute; right: -10px; top: 18px; background: var(--ink); color: #fff; font: 600 var(--t-xs)/1 var(--text); padding: var(--s-1) var(--s-2); border-radius: var(--r-s); }
 .hm-cover.hm-back { z-index: 1; left: 50px; top: 0; transform: rotate(5deg); }
 .hm-cover.hm-back:hover { transform: rotate(7deg) translate(6px, -2px); }
-.hm-paper-title { font-size: 30px; font-weight: 700; line-height: 1.1; }
-.hm-paper-sub { font-weight: 500; opacity: .75; margin-top: 2px; }
-.hm-read { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 14px; background: var(--ink); color: #fff !important; font-weight: 600; margin-top: 16px; transition: scale .2s var(--spring); }
-.hm-read:active { scale: .96; }
-/* wide screens: the block is as tall as the archive beside it, so the cover grows to fill it */
-@media (min-width: 861px) { .hm-paper-row { gap: 26px; } .hm-covers { width: 322px; height: 356px; } .hm-cover { width: 266px; } .hm-cover.hm-back { left: 54px; } }
+.hm-paper-title { font-size: var(--t-xl); font-weight: 700; line-height: 1.1; }
+.hm-paper-sub { font-weight: 500; opacity: .75; margin-top: var(--s-1); }
+.hm-read { background: var(--ink); color: #fff !important; margin-top: var(--s-4); }
+@media (min-width: 861px) { .hm-covers { width: 322px; height: 356px; } .hm-cover { width: 266px; } .hm-cover.hm-back { left: 54px; } }
 @media (max-width: 560px) {
-  .hm-paper-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hm-paper-row { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   .hm-covers { width: 262px; height: 290px; } .hm-cover { width: 212px; }
   @media (max-width: 340px) { .hm-covers { width: 236px; height: 262px; } .hm-cover { width: 190px; } .hm-cover.hm-back { left: 40px; } }
 }
 
-/* From the archive */
+/* Photos */
 .hm-archive { grid-column: 7 / 13; grid-row: 2; --bg: var(--plain); overflow: clip; }
-.hm-archive .hm-body { padding: 26px 20px 20px; flex: 0; }
-.hm-stack { display: grid; margin: 0 10px; cursor: pointer; }
-.hm-print { grid-area: 1 / 1; background: var(--card); padding: 10px; border-radius: 6px; box-shadow: 0 2px 10px rgba(23,38,27,.16); transition: transform .2s cubic-bezier(.3,1.2,.5,1); }
+.hm-archive .hm-body { padding-top: var(--s-8); flex: 0; } /* the top print rises about 8px above the stack */
+.hm-stack { display: grid; margin: 0 var(--s-2); cursor: pointer; }
+.hm-print { grid-area: 1 / 1; background: var(--card); padding: var(--s-2); border-radius: var(--r-s); box-shadow: var(--lift); transition: transform .2s cubic-bezier(.3,1.2,.5,1); }
 .hm-print img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
-.hm-cap { margin: 44px 6px 0; font-size: 15px; font-weight: 500; min-height: 1.5em; }
+/* the lowest print hangs about 24px below the stack; the caption clears it */
+.hm-cap { margin: var(--s-12) 0 0; font-size: var(--t-sm); font-weight: 500; min-height: 1.5em; }
 .hm-print[data-pos="0"] { z-index: 3; transform: rotate(-1.5deg); }
 .hm-print[data-pos="1"] { z-index: 2; transform: rotate(2.5deg) translate(8px, 5px); }
 .hm-print[data-pos="2"] { z-index: 1; transform: rotate(-4deg) translate(-6px, 7px); }
 .hm-print[data-pos="3"] { z-index: 0; transform: rotate(-4deg) translate(-6px, 7px); }
-.hm-archive .hm-time { margin: 4px 6px 0; } .hm-archive .hm-time button { background: var(--card); }
+.hm-archive .hm-time { margin-top: var(--s-1); }
 
-/* Right now */
+/* In the works */
 .hm-now { grid-column: 1 / 13; grid-row: 3; --bg: var(--brick); }
-.hm-now .hm-body { list-style: none; margin: 0; padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-.hm-now li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
-.hm-now li:only-child { grid-column: 1 / -1; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
-.hm-now li > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; display: block; }
-.hm-now p { max-width: 52ch; }
-.hm-now h3 { font-size: 22px; font-weight: 700; line-height: 1.1; } .hm-now li:only-child h3 { font-size: 26px; }
-.hm-now p { margin: 8px 0 0; font-size: 15px; }
-.hm-now-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.hm-now-acts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 14px; background: rgba(255,255,255,.55); font-weight: 600; transition: scale .2s var(--spring); }
-.hm-now-acts a:hover { background: #fff; } .hm-now-acts a:active { scale: .96; }
+.hm-now .hm-body { list-style: none; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
+.hm-now li { display: grid; grid-template-columns: 160px 1fr; gap: var(--s-4); align-items: start; }
+.hm-now li:only-child { grid-column: 1 / -1; grid-template-columns: 300px 1fr; gap: var(--s-8); align-items: center; }
+.hm-now li > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-m); display: block; }
+.hm-now h3 { font-size: var(--t-lg); font-weight: 700; line-height: 1.15; } .hm-now li:only-child h3 { font-size: var(--t-xl); }
+.hm-now p { margin: var(--s-2) 0 0; font-size: var(--t-sm); max-width: 52ch; }
+.hm-now-acts a { background: rgba(255,255,255,.55); }
+.hm-now-acts a:hover { background: #fff; }
 .hm-now-acts a.hm-give, .hm-now-acts a.hm-give:hover { background: var(--ink); color: #fff; }
 @media (max-width: 560px) {
-  .hm-now .hm-body { grid-template-columns: 1fr; gap: 22px; padding: 18px; } .hm-now li, .hm-now li:only-child { grid-template-columns: 96px 1fr; gap: 0 14px; align-items: center; } .hm-now li > div { display: contents; } .hm-now li p, .hm-now li .hm-now-acts { grid-column: 1 / -1; } .hm-now li p { margin-top: 12px; } .hm-now h3, .hm-now li:only-child h3 { font-size: 21px; }
+  .hm-now .hm-body { grid-template-columns: 1fr; gap: var(--s-6); }
+  .hm-now li, .hm-now li:only-child { grid-template-columns: 96px 1fr; gap: 0 var(--s-4); align-items: center; } .hm-now li > div { display: contents; }
+  .hm-now li p, .hm-now li .hm-now-acts { grid-column: 1 / -1; } .hm-now li p { margin-top: var(--s-3); } .hm-now li:only-child h3 { font-size: var(--t-lg); }
 }
 
 /* How do I… */
 .hm-how { grid-column: 1 / 13; --bg: var(--plain); }
-.hm-how .hm-body { padding: 18px 26px; }
-.hm-how h2 { font-size: 22px; }
-.hm-how ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 26px; }
-.hm-how li a { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; padding: 8px 0; border-top: 2px solid var(--card); }
+.hm-how .hm-body { padding-top: var(--s-3); } /* each line carries 12px of its own */
+.hm-how ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s-6); }
+.hm-how li a { display: flex; justify-content: space-between; gap: var(--s-2); font-weight: 600; padding: var(--s-3) 0; border-top: 2px solid var(--card); }
 .hm-how li:nth-child(-n+3) a { border-top: 0; }
 
+/* wide screens: the calendar shares the first row with the newspaper, so the first screen shows both
+   and the calendar's rows aren't stretched across empty space. Photos and the projects pair up below. */
+@media (min-width: 1100px) {
+  .hm-cal { grid-column: 1 / 9; grid-row: 1; align-self: stretch; }
+  .hm-paper { grid-column: 9 / 13; grid-row: 1; }
+  .hm-paper-row { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+  .hm-covers { width: 290px; height: 318px; } .hm-cover { width: 236px; } .hm-cover.hm-back { left: 50px; }
+  .hm-archive { grid-column: 1 / 7; grid-row: 2; }
+  .hm-now { grid-column: 7 / 13; grid-row: 2; align-self: stretch; }
+  .hm-now .hm-body { grid-template-columns: 1fr; align-content: start; }
+  .hm-how { grid-row: 3; }
+  /* the calendar is narrower here, so the words and the poster each get their own side of the open card:
+     a fixed square poster, and a title column that is the same width open or closed so nothing re-wraps */
+  /* same 8px inset as the date tile on three sides; cropped from the top, where posters put their title */
+  .hm-poster { width: 216px; aspect-ratio: auto; object-position: top; }
+  /* the poster's side is kept clear whether or not this event has one, so a title wraps the same way open or closed */
+  .hm-open .hm-detail { padding-right: 240px; max-width: none; }
+  .hm-open .hm-row { padding-right: 224px; } /* the row's own last gap makes up the other 16px */
+  .hm-t { max-width: calc(100% - 198px); } .hm-open .hm-t { max-width: 100%; scale: 1; margin: 0; }
+  /* every open card is the same height, so opening one and closing another leaves the block, and everything
+     beside and below it, exactly where it was: room for two lines of place and two lines of description */
+  .hm-detail-main { height: calc(4lh + var(--s-2)); overflow: hidden; }
+  .hm-facts { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .hm-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; font-size: inherit; }
+  .hm-open .hm-chev { display: none; }
+}
 
 @media (max-width: 860px) {
-  .hm-stage { grid-template-columns: 1fr; gap: 16px; } .hm-stage > .hm-obj { grid-column: 1; grid-row: auto; }
-  .hm-how ul { grid-template-columns: 1fr; } .hm-how li:nth-child(-n+3) a { border-top: 2px solid #fff; } .hm-how li:first-child a { border-top: 0; }
-}
-@media (max-width: 560px) {
-  .hm { --r: 22px; } .hm-body { padding: 20px 18px; } .hm-obj h2 { font-size: 26px; }
-  .hm-how .hm-body { padding: 18px; }
+  .hm-stage { grid-template-columns: 1fr; gap: var(--s-4); } .hm-stage > .hm-obj { grid-column: 1; grid-row: auto; }
+  .hm-how ul { grid-template-columns: 1fr; } .hm-how li:nth-child(-n+3) a { border-top: 2px solid var(--card); } .hm-how li:first-child a { border-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hm *, .hm { transition: none !important; animation: none !important; } }
 
 /* header: quiet, so the blocks below lead. Sections are plain words; the current one is a dark green chip,
    the same "you are here" colour as today's row in the calendar. Yellow is the one thing to do, as elsewhere. */
-.site .header { border-bottom: 0; } .site .header-inner { max-width: 1160px; padding: 14px 16px 8px; gap: 22px; }
-.site .nav { flex: 0 1 auto; gap: 2px; margin-right: auto; position: relative; }
-.site .nav::before { content: ''; position: absolute; left: 0; top: 0; width: var(--chip-w, 0); height: var(--chip-h, 0); translate: var(--chip-x, 0) var(--chip-y, 0); border-radius: 12px; background: var(--green-deep); opacity: 0; scale: .7; pointer-events: none; }
+.site .header { border-bottom: 0; } .site .header-inner { max-width: 1160px; padding: var(--s-4) var(--s-4) var(--s-2); gap: var(--s-6); }
+.site .nav { flex: 0 1 auto; gap: var(--s-1); margin-right: auto; position: relative; }
+.site .nav::before { content: ''; position: absolute; left: 0; top: 0; width: var(--chip-w, 0); height: var(--chip-h, 0); translate: var(--chip-x, 0) var(--chip-y, 0); border-radius: var(--r-m); background: var(--green-deep); opacity: 0; scale: .7; pointer-events: none; }
 .site .nav[data-on="1"]::before { opacity: 1; scale: 1; }
 .site .nav[data-ready="1"]::before { transition: translate .38s cubic-bezier(.3,1.3,.5,1), width .38s cubic-bezier(.3,1.3,.5,1), opacity .18s, scale .3s cubic-bezier(.3,1.4,.5,1); }
-.site .nav a { position: relative; color: var(--ink); white-space: nowrap; padding: 8px 13px; border-radius: 12px; border: 0; font-weight: 600; transition: background .15s, color .2s, scale .2s cubic-bezier(.3,1.4,.5,1); }
+.site .nav a { position: relative; color: var(--ink); white-space: nowrap; padding: var(--s-2) var(--s-3); border-radius: var(--r-m); border: 0; font-weight: 600; transition: background .15s, color .2s, scale .2s cubic-bezier(.3,1.4,.5,1); }
 @media (hover: hover) { .site .nav a:hover { background: var(--plain); } } .site .nav a:hover { text-decoration: none; } .site .nav a:active { scale: .93; }
 .site .nav a.active, .site .nav a.active:hover { background: none; color: #fff; border: 0; }
-.site .btn.cta { transition: scale .2s cubic-bezier(.3,1.4,.5,1); } .site .btn.cta:active { scale: .94; }
+.site .btn.cta { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-family: var(--text); border-radius: var(--r-m); text-transform: none; letter-spacing: 0; font-size: 1rem; padding: var(--s-2) var(--s-4); transition: scale .2s cubic-bezier(.3,1.4,.5,1); }
+.site .btn.cta:active { scale: .94; }
 @media (prefers-reduced-motion: reduce) { .site .nav::before, .site .nav a, .site .btn.cta { transition: none !important; } }
-.site .btn.cta { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-family: var(--text); border-radius: 12px; text-transform: none; letter-spacing: 0; font-size: 1rem; padding: 9px 15px; }
 .site .header a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 640px) {
   /* phone: the header is one block built like every other block on the page: what it is on top,
      and a darker band of links along its bottom edge. The three sections are equal cells in that band. */
-  .site .header { padding: 12px 16px 0; }
-  .site .header-inner { gap: 0 16px; padding: 0; background: var(--plain); border-radius: 22px; overflow: hidden; }
-  .site .logo { margin: 14px 0 12px 18px; } .site .logo img { height: 42px; }
-  .site .btn.cta { margin-right: 14px; padding: 8px 14px; font-size: .95rem; }
+  .site .header { padding: var(--s-3) var(--s-4) 0; }
+  .site .header-inner { gap: 0 var(--s-4); padding: 0; background: var(--plain); border-radius: var(--r-l); overflow: hidden; }
+  .site .logo { margin: var(--s-4) 0 var(--s-3) var(--s-4); } .site .logo img { height: 42px; }
+  .site .btn.cta { margin-right: var(--s-4); padding: var(--s-2) var(--s-3); }
   .site .nav { flex-basis: 100%; overflow: visible; margin: 0; gap: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(23,38,27,.07); font-size: 1rem; }
-  .site .nav a { padding: 13px 4px; text-align: center; border-radius: 0; }
+  .site .nav a { padding: var(--s-3) var(--s-1); text-align: center; border-radius: 0; }
   .site .nav::before { border-radius: 0; }
   @media (hover: hover) { .site .nav a:hover { background: rgba(23,38,27,.06); } } .site .nav a.active:hover { background: none; }
 }

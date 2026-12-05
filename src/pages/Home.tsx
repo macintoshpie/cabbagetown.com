@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   Event, fmtDate, fmtMonth, fmtTime, home, now, organizations, page, posts, program, programHref, programs, upcoming, venue, videoLink, videoNote,
 } from '../content'
+import Zoom from '../components/Zoom'
 import './home.css'
 
 const resolveImage = (img: string) =>
@@ -40,26 +41,37 @@ const poster = (e: Event) => e.image && !/\/\?format=/.test(e.image) ? e.image.r
 
 // What an open calendar item adds to its row: only what the row could not say.
 function EventDetail({ e }: { e: Event }) {
+  // the card has room for four lines: the description gets whatever the place doesn't use
+  const facts = useRef<HTMLDivElement>(null)
+  const [placeLines, setPlaceLines] = useState(1)
+  useEffect(() => {
+    const el = facts.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const measure = () => setPlaceLines(el.offsetHeight > parseFloat(getComputedStyle(el).lineHeight) * 1.5 ? 2 : 1)
+    const ro = new ResizeObserver(measure); ro.observe(el); measure()
+    return () => ro.disconnect()
+  }, [])
   // Only the first sentence: the rest of the old site's text is on the event page.
   const first = (plain(e.description).match(/^.{12,140}?[.!?](?=\s|$)/) ?? [''])[0]
   const img = poster(e)
   const join = e.kind === 'meeting' ? videoLink(e) : ''
   const host = organizations.find(o => o.slug === e.organization)
+  const extra = (join && daysAway(e.start) === 0 && videoNote(e)) || first || (join && daysAway(e.start) > 0 ? 'You can join online on the day.' : '')
   return (
     <div className="hm-detail">
       <div className="hm-detail-main">
         <div>
-          <div className="hm-facts">{where(e)}{host && ` · ${host.shortName}`}</div>
-          {first && <p className="hm-desc">{first}</p>}
-          {join && daysAway(e.start) > 0 && <p className="hm-desc">You can join online on the day.</p>}
-          {join && daysAway(e.start) === 0 && videoNote(e) && <p className="hm-desc">{videoNote(e)}</p>}
+          <div className="hm-facts" ref={facts}>{where(e)}{host && ` · ${host.shortName}`}</div>
+          {/* one extra line, so every open card is the same height: what you need to get in today, else the description, else that you can join online */}
+          {extra && <p className="hm-desc" style={{ WebkitLineClamp: 4 - placeLines }}>{extra}</p>}
         </div>
-        {img && <img src={img} alt="" />}
+        {img && <Zoom src={img} label={`${e.title} poster`} />}
       </div>
       <div className="hm-detail-acts">
         {join && daysAway(e.start) === 0 && <a className="hm-primary" href={join} target="_blank" rel="noreferrer">Join online</a>}
         <Link to={`/events/${e.slug}`}>Full details</Link>
-        <a href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>
+        {/* not on the day itself: by then it is today, and Join online takes its place */}
+        {daysAway(e.start) > 0 && <a href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>}
       </div>
     </div>
   )
@@ -93,7 +105,7 @@ function WhatsOn() {
                 </button>
                 <div className="hm-more" aria-hidden={k !== open}><div><EventDetail e={e} /></div></div>
                 {/* wide screens: the poster is the card's right half, as tall as the card */}
-                {poster(e) && <img className="hm-poster" src={poster(e)} alt="" />}
+                {poster(e) && <Zoom className="hm-poster" src={poster(e)} label={`${e.title} poster`} />}
               </li>
             )
           })}

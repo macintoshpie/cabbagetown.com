@@ -6,6 +6,14 @@
   --head: 'Besley', Georgia, serif; --text: 'Libre Franklin', system-ui, sans-serif; --head-track: -.01em; --head-case: none;
   --page: #fbf7ef; --card: #fffdf8; --ink: #2a1f1a; --green: #b5d39a; --green-2: #9cc27d; --green-deep: #2d5a36; --yellow: #efc15a; --paper: #efc15a; --brick: #d98566; --plain: #ece4d4;
   --soft: color-mix(in srgb, var(--ink) 74%, var(--page));
+  /* One scale for the redesigned pages. Six type sizes besides the 16px body, eight gaps, three corners plus the block's. */
+  --t-xs: 13px; --t-sm: 15px; --t-md: 18px; --t-lg: 22px; --t-xl: 28px; --t-2xl: 44px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+  --r-s: 6px; --r-m: 14px; --r-l: 22px; --r: 28px;
+  --pad: var(--s-6); /* how far a block's contents sit from its edge */
+  --spring: cubic-bezier(.3,1.25,.5,1);
+  /* paper things that sit on a block (the newspaper, the photos) get one flat, hard-edged shadow. Nothing else has a shadow. */
+  --lift: 3px 4px 0 rgba(23,38,27,.18);
   background: var(--page); color: var(--ink); font-family: var(--text); font-synthesis-weight: none; min-height: 100vh;
 }
 
@@ -50,3 +58,22 @@
 .site .chips button { background: var(--card); } .site .chips button.active { background: var(--ink); }
 .site .page-hero, .site .photo-card img { border-radius: 22px; }
 .site .legacy img { border-radius: 14px; }
+
+/* phones: the same scale, with the three largest sizes, the block corner and the block inset stepped down */
+@media (max-width: 560px) { .site { --t-lg: 20px; --t-xl: 24px; --t-2xl: 34px; --r: var(--r-l); --pad: var(--s-4); } }
+
+/* Zoom: a picture you can tap to see whole (components/Zoom.tsx) */
+.zoom { padding: 0; border: 0; background: none; overflow: hidden; cursor: zoom-in; object-position: center; }
+.zoom img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: inherit; transition: scale .3s var(--spring); }
+@media (hover: hover) { .zoom:hover img { scale: 1.03; } }
+.zoom:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.lightbox { border: 0; padding: var(--s-4); margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; place-items: center; cursor: zoom-out; overscroll-behavior: contain; }
+.lightbox[open] { display: grid; animation: lb-in .2s ease-out; }
+.lightbox::backdrop { background: rgba(23,38,27,.86); animation: lb-fade .2s ease-out; }
+.lightbox > img { max-width: min(100%, 880px); max-height: 100%; min-height: 0; object-fit: contain; border-radius: var(--r-m); }
+.lightbox-x { position: fixed; top: var(--s-4); right: var(--s-4); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); font: inherit; font-size: var(--t-lg); line-height: 1; cursor: pointer; }
+.lightbox[data-closing], .lightbox[data-closing]::backdrop { opacity: 0; transition: opacity .14s ease-in; }
+html:has(.lightbox[open]) { overflow: hidden; }
+@keyframes lb-in { from { opacity: 0; scale: .97; } }
+@keyframes lb-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox::backdrop { animation: none; } .zoom img { transition: none; } }
