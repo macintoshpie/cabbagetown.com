@@ -1,0 +1,262 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  Event, fmtDate, fmtMonth, fmtTime, home, now, organizations, page, posts, program, programHref, programs, upcoming, venue, videoLink,
+} from '../content'
+import './home.css'
+
+const resolveImage = (img: string) =>
+  img.startsWith('page:') ? page(img.slice(5))?.hero ?? '' : img.startsWith('program:') ? program(img.slice(8))?.hero ?? '' : img
+const pdf = (p?: { attachments: { url: string }[] }) => p?.attachments[0]?.url
+const where = (e: Event) => venue(e.place)?.name ?? e.placeText
+const wrap = (i: number, n: number) => ((i % n) + n) % n
+
+/** A calendar file for one event, as a link the browser downloads. */
+function icsHref(e: Event) {
+  const t = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d+/g, '')
+  const esc = (x: string) => x.replace(/([,;\\])/g, '\\$1')
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//cabbagetown.com//EN', 'BEGIN:VEVENT', `UID:${e.slug}@cabbagetown.com`,
+    `DTSTAMP:${t(e.start)}`, `DTSTART:${t(e.start)}`, `DTEND:${t(e.end)}`, `SUMMARY:${esc(e.title)}`, `LOCATION:${esc(where(e))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics)
+}
+const ymd = (iso: string) => fmtDate(iso, { year: 'numeric', month: '2-digit', day: '2-digit' })
+const daysAway = (iso: string) => {
+  const d = (x: string) => { const [m, dd, y] = ymd(x).split('/').map(Number); return Date.UTC(y, m - 1, dd) }
+  return Math.round((d(iso) - d(now().toISOString())) / 864e5)
+}
+/** The day in words for the time line: "Tomorrow", "This Saturday", or just the weekday. */
+const dayWords = (e: Event) => {
+  const n = daysAway(e.start), day = fmtDate(e.start, { weekday: 'long' })
+  return n === 1 ? 'Tomorrow' : n > 1 && n < 7 ? `This ${day}` : day
+}
+/** "Today" or "Tonight", only on the day. */
+const todayWord = (e: Event) => {
+  const t = fmtTime(e.start)
+  return !e.allDay && /PM/.test(t) && Number(t.split(/[: ]/)[0]) % 12 >= 5 ? 'Tonight' : 'Today'
+}
+const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+
+const poster = (e: Event) => e.image && !/\/\?format=/.test(e.image) ? e.image.replace('1000w', '500w') : ''
+
+// What an open calendar item adds to its row: only what the row could not say.
+function EventDetail({ e }: { e: Event }) {
+  // Only the first sentence: the rest of the old site's text is on the event page.
+  const first = (plain(e.description).match(/^.{12,140}?[.!?](?=\s|$)/) ?? [''])[0]
+  const img = poster(e)
+  const join = e.kind === 'meeting' ? videoLink(e) : ''
+  const host = organizations.find(o => o.slug === e.organization)
+  return (
+    <div className="hm-detail">
+      <div className="hm-detail-main">
+        <div>
+          <div className="hm-facts">{where(e)}{host && ` · ${host.shortName}`}</div>
+          {first && <p className="hm-desc">{first}</p>}
+          {join && daysAway(e.start) > 0 && <p className="hm-desc">You can join online on the day.</p>}
+        </div>
+        {img && <img src={img} alt="" />}
+      </div>
+      <div className="hm-detail-acts">
+        {join && daysAway(e.start) === 0 && <a className="hm-primary" href={join} target="_blank" rel="noreferrer">Join online</a>}
+        <Link to={`/events/${e.slug}`}>Full details</Link>
+        <a href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>
+        {e.kind === 'meeting' && e.organization === 'cnia' && <Link to="/agendas">Past agendas</Link>}
+      </div>
+    </div>
+  )
+}
+
+// One list. The row itself grows into the card: its name gets bigger and the detail unfolds under it.
+// One item is open at a time; the next thing is open to begin with.
+// The dark fill is kept for today, so a dark row means something is on now.
+function WhatsOn() {
+  const list = upcoming().slice(0, 4)
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="hm-obj hm-cal">
+      <h2 className="hm-title">Coming up</h2>
+      <div className="hm-body">
+        {!list.length && <p className="hm-none">Nothing on the calendar right now.</p>}
+        <ul className="hm-events">
+          {list.map((e, k) => {
+            const today = daysAway(e.start) === 0
+            return (
+              <li key={e.slug} className={`${k === open ? 'hm-open' : ''} ${today ? 'hm-today' : ''}`}>
+                <button className="hm-row" aria-expanded={k === open} onClick={() => setOpen(k)}>
+                  <span className="hm-day"><small>{fmtDate(e.start, { month: 'short' })}</small><b>{fmtDate(e.start, { day: 'numeric' })}</b></span>
+                  <span>
+                    {today && <span className="hm-far">{todayWord(e)}</span>}
+                    <span className="hm-t">{e.title}</span>
+                    {/* one time line in both states; opening only adds the end time */}
+                    <span className="hm-m">{dayWords(e)} · {e.allDay ? 'All day' : <>{fmtTime(e.start)}<span className="hm-to"> to {fmtTime(e.end)}</span></>}</span>
+                  </span>
+                  <span className="hm-chev" aria-hidden>›</span>
+                </button>
+                <div className="hm-more" aria-hidden={k !== open}><div><EventDetail e={e} /></div></div>
+                {/* wide screens: the poster is the card's right half, as tall as the card */}
+                {poster(e) && <img className="hm-poster" src={poster(e)} alt="" />}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      <div className="hm-edge"><Link to="/events">Full calendar <span>→</span></Link></div>
+    </section>
+  )
+}
+
+// The issue's real front page if we have it in public/covers, else a drawn stand-in.
+function Cover({ slug, year }: { slug: string; year?: string }) {
+  const [missing, setMissing] = useState(false)
+  return (
+    <>
+      {year && <small>{year}</small>}
+      {missing
+        ? <><b>The Cabbagetown Neighbor</b><i /><span /><em /><em /><em style={{ width: '70%' }} /></>
+        : <img src={`covers/${slug}.jpg`} alt="" onError={() => setMissing(true)} />}
+    </>
+  )
+}
+
+// The cover is the block. This month's issue is in front; the one from 20 years ago peeks out behind it.
+// Tapping the cover in front opens it; tapping the one behind brings it forward. Same rule as the archive stack.
+function Paper() {
+  const [oldFront, setOldFront] = useState(false)
+  const issues = posts.filter(p => p.kind === 'issue')
+  const current = issues[0]
+  if (!current) return null
+  const y = Number(current.date.slice(0, 4)), m = current.date.slice(5, 7)
+  const old = issues.find(p => p.date.slice(5, 7) === m && Number(p.date.slice(0, 4)) <= y - 20)
+  const years = old ? y - Number(old.date.slice(0, 4)) : 0
+  const shown = oldFront && old ? old : current
+  const pick = (wantOld: boolean) => (e: React.MouseEvent) => { if (oldFront !== wantOld) { e.preventDefault(); setOldFront(wantOld) } }
+  return (
+    <section className="hm-obj hm-paper">
+      <h2 className="hm-title">The paper</h2>
+      <div className="hm-body">
+        <div className="hm-paper-row">
+          <div className="hm-covers">
+            {old && (
+              <a className={`hm-cover hm-old ${oldFront ? '' : 'hm-back'}`} href={pdf(old)} target="_blank" rel="noreferrer"
+                aria-label={oldFront ? `Read ${old.title}` : `Show the ${old.date.slice(0, 4)} issue`} onClick={pick(true)}><Cover slug={old.slug} year={old.date.slice(0, 4)} /></a>
+            )}
+            <a className={`hm-cover ${oldFront ? 'hm-back' : ''}`} href={pdf(current)} target="_blank" rel="noreferrer"
+              aria-label={oldFront ? "Show this month's issue" : `Read ${current.title}`} onClick={pick(false)}><Cover slug={current.slug} /></a>
+          </div>
+          <div className="hm-paper-words">
+            <div className="hm-paper-title">{fmtMonth(shown.date)}</div>
+            <div className="hm-paper-sub">{shown === current ? 'This month' : `${years} years ago`}</div>
+            <a className="hm-read" href={pdf(shown)} target="_blank" rel="noreferrer">Read it</a>
+          </div>
+        </div>
+      </div>
+      <div className="hm-edge"><Link to="/newspaper">Every issue <span>→</span></Link></div>
+    </section>
+  )
+}
+
+function Arrows({ label, onLeft, onRight }: { label: string; onLeft: () => void; onRight: () => void }) {
+  return (
+    <div className="hm-time">
+      <span className="hm-pos">{label}</span>
+      <button aria-label="Previous" onClick={onLeft}>←</button>
+      <button aria-label="Next" onClick={onRight}>→</button>
+    </div>
+  )
+}
+
+// A stack of prints. Right slides the top one off to the right; left brings the last one back.
+function Archive() {
+  const items = home.archive.map(a => ({ ...a, image: resolveImage(a.image) })).filter(a => a.image)
+  const n = items.length
+  const [i, setI] = useState(0)
+  const [away, setAway] = useState<{ k: number; snap: boolean } | null>(null)
+  const timer = useRef<number>()
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => {
+    if (!away?.snap) return
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAway(null)))
+    return () => cancelAnimationFrame(id)
+  }, [away])
+  if (!n) return null
+  const right = () => {
+    if (away) return
+    setAway({ k: i, snap: false })
+    timer.current = window.setTimeout(() => { setI(wrap(i + 1, n)); setAway(null) }, 230)
+  }
+  const left = () => { if (away) return; const k = wrap(i - 1, n); setI(k); setAway({ k, snap: true }) }
+  return (
+    <section className="hm-obj hm-archive">
+      <h2 className="hm-title">From the archive</h2>
+      <div className="hm-body">
+        <div className="hm-stack" onClick={right}>
+          {items.map((a, k) => (
+            <div key={a.image} className={`hm-print ${away?.k === k ? 'hm-away' : ''} ${away?.k === k && away.snap ? 'hm-snap' : ''}`} data-pos={Math.min(wrap(k - i, n), 3)}>
+              <img src={a.image} alt="" loading={k ? 'lazy' : undefined} />
+              <span>{a.caption}</span>
+            </div>
+          ))}
+        </div>
+        <Arrows label={`${i + 1} of ${n}`} onLeft={left} onRight={right} />
+      </div>
+      <div className="hm-edge"><Link to={items[i].link}>{items[i].linkLabel} <span>→</span></Link></div>
+    </section>
+  )
+}
+
+
+// A project under way, as a status: what it is, when it was last updated, and two things to do.
+// Shown only while the project has had an update in the last 60 days. Week-by-week history is on its page.
+function RightNow() {
+  // Every project that is under way, however long since it last posted. Real projects go quiet for months.
+  const list = programs.filter(x => x.kind === 'project' && x.status === 'active')
+  if (!list.length) return null
+  return (
+    <section className="hm-obj hm-now">
+      <h2 className="hm-title">Right now</h2>
+      <ul className="hm-body">
+        {list.map(p => {
+          const latest = posts.find(u => u.programs.includes(p.slug)) // newest first
+          const give = p.links.find(l => l.kind === 'donate' && /^https?:/.test(l.url))
+          return (
+            <li key={p.slug}>
+              {p.hero && <img src={p.hero.replace('1000w', '500w')} alt="" />}
+              <div>
+                <h3><Link to={programHref(p)}>{p.name}</Link></h3>
+                <p>{p.summary}</p>
+                <div className="hm-now-acts">
+                  {latest
+                    ? <Link to={`/posts/${latest.slug}`}>Latest update · {fmtDate(latest.date + 'T12:00:00', { month: 'short', day: 'numeric' })}</Link>
+                    : <Link to={programHref(p)}>About the project</Link>}
+                  {give && <a className="hm-give" href={give.url} target="_blank" rel="noreferrer">Donate</a>}
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="hm-edge"><Link to="/neighborhood">The neighborhood <span>→</span></Link></div>
+    </section>
+  )
+}
+
+export default function Home() {
+  return (
+    <div className="hm">
+      <h1 className="sr-only">Cabbagetown</h1>
+      <div className="hm-stage">
+        <WhatsOn />
+        <Paper />
+        <Archive />
+        <RightNow />
+        <section className="hm-obj hm-how">
+          <h2 className="hm-title">How do I…</h2>
+          <div className="hm-body">
+            <ul>{home.resources.map(r => <li key={r.link}><Link to={r.link}>{r.label} <span>→</span></Link></li>)}</ul>
+          </div>
+          <div className="hm-edge"><Link to="/neighborhood">All guides <span>→</span></Link></div>
+        </section>
+      </div>
+
+    </div>
+  )
+}

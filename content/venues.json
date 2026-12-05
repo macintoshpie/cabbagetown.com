@@ -1,0 +1,68 @@
+[
+ {
+  "slug": "community-center",
+  "name": "Cabbagetown Community Center",
+  "address": "177 Estoria St SE, Atlanta, GA 30316",
+  "page": "community-center"
+ },
+ {
+  "slug": "cabbagetown-park",
+  "name": "Cabbagetown Park",
+  "address": "Kirkwood Ave SE at Estoria St SE",
+  "page": "park"
+ },
+ {
+  "slug": "brookshire-amphitheatre",
+  "name": "Joyce Brookshire Memorial Amphitheatre",
+  "address": "Cabbagetown Park",
+  "page": null
+ },
+ {
+  "slug": "community-garden",
+  "name": "Cabbagetown Community Garden",
+  "address": "Cabbagetown Park",
+  "page": "garden"
+ },
+ {
+  "slug": "krog-tunnel",
+  "name": "Krog Street Tunnel",
+  "address": "Krog St SE at Wylie St SE",
+  "page": "krog"
+ },
+ {
+  "slug": "97-estoria",
+  "name": "97 Estoria",
+  "address": "97 Estoria St SE, Atlanta, GA 30316",
+  "page": null
+ },
+ {
+  "slug": "milltown-arms",
+  "name": "Milltown Arms Tavern",
+  "address": "180 Carroll St SE, Atlanta, GA 30312",
+  "page": null
+ },
+ {
+  "slug": "jenchans",
+  "name": "JenChan's",
+  "address": "186 Carroll St SE, Atlanta, GA 30312",
+  "page": null
+ },
+ {
+  "slug": "flora-fauna",
+  "name": "Flora/Fauna ATL",
+  "address": "Cabbagetown",
+  "page": null
+ },
+ {
+  "slug": "wylie-street",
+  "name": "Wylie Street",
+  "address": "Wylie St SE between Powell and Estoria",
+  "page": null
+ },
+ {
+  "slug": "online",
+  "name": "Online",
+  "address": "",
+  "page": null
+ }
+]

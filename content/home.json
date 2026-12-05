@@ -1,0 +1,121 @@
+{
+  "_about": "Hand-curated home page content. 'archive' rotates one item per day. 'openCalls' shows only items whose months include the current month (1-12; omit for all year). Images can be a URL or 'page:<slug>' / 'program:<slug>' to borrow that record's hero.",
+  "archive": [
+    {
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550545660668-L15VBRRID5I8OESQQTLP/photos.medleyphoto.4302967.jpg?format=1000w",
+      "caption": "Cabbagetown in the 1970s, a few years before the Fulton Bag and Cotton Mill closed for good in 1977.",
+      "credit": "John Spink, AJC",
+      "link": "/neighborhood/history",
+      "linkLabel": "The mill village story"
+    },
+    {
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1550638481957-PLPH36IC94C921BTK819/photos.medleyphoto.4302966.jpg?format=1000w",
+      "caption": "Where did the name come from? Cabbage wagons at the mill gates, front-yard gardens, or a spilled truckload. Neighbors still argue.",
+      "credit": "John Spink, AJC",
+      "link": "/neighborhood/history",
+      "linkLabel": "Three versions of the story"
+    },
+    {
+      "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/65b275de-a089-421a-bed2-56553768b6ca/JBMA+Groundbreaking+2026-06-09.jpg?format=1000w",
+      "caption": "June 9, 2026: neighbors break ground on the Joyce Brookshire Amphitheatre in Cabbagetown Park.",
+      "link": "/neighborhood/joyce-brookshire",
+      "linkLabel": "Who was Joyce Brookshire?"
+    },
+    {
+      "image": "page:krog",
+      "caption": "The Krog Street Tunnel, repainted so often that no two visits look the same.",
+      "link": "/neighborhood/krog",
+      "linkLabel": "All things Krog"
+    },
+    {
+      "image": "page:park",
+      "caption": "Cabbagetown Park used to be a closed school lot. Neighbors turned it into the park.",
+      "link": "/neighborhood/park",
+      "linkLabel": "How the park happened"
+    },
+    {
+      "image": "program:forward-warrior",
+      "caption": "One Saturday every September, dozens of artists paint the walls of Wylie Street live.",
+      "link": "/programs/forward-warrior",
+      "linkLabel": "About Forward Warrior"
+    }
+  ],
+  "openCalls": [
+    {
+      "who": "Muralists",
+      "what": "Paint a square on the Stacks wall. New rounds in April, August and December; first-timers welcome.",
+      "link": "/programs/stacks-squares"
+    },
+    {
+      "who": "Bands and musicians",
+      "what": "Play a free show in the park, or a winter show indoors at 177 Estoria.",
+      "link": "/programs/concert-series"
+    },
+    {
+      "who": "Bakers and vendors",
+      "what": "Sell at the spring Bake Sale in Esther Peachy Lefevre Park.",
+      "link": "/programs/bake-sale",
+      "months": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "who": "Wall artists",
+      "what": "Apply to paint Wylie Street at Forward Warrior in September.",
+      "link": "/programs/forward-warrior",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "who": "Poets",
+      "what": "Pick a mural, write a poem, and enter the Words on Wylie contest.",
+      "link": "/programs/words-on-wylie",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "who": "Anyone with supplies",
+      "what": "The Community Center keeps a wishlist of things it needs.",
+      "link": "/neighborhood/wishlist"
+    }
+  ],
+  "resources": [
+    {
+      "label": "Renovate in the historic district",
+      "link": "/neighborhood/historic-preservation"
+    },
+    {
+      "label": "Rent the Community Center",
+      "link": "/neighborhood/community-center"
+    },
+    {
+      "label": "Report a park problem",
+      "link": "/neighborhood/park-repairs"
+    },
+    {
+      "label": "Get a community garden plot",
+      "link": "/neighborhood/garden"
+    },
+    {
+      "label": "Film in Cabbagetown",
+      "link": "/neighborhood/filming"
+    },
+    {
+      "label": "Get here by transit, or park",
+      "link": "/neighborhood/transit"
+    }
+  ]
+}
