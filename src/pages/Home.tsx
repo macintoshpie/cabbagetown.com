@@ -189,10 +189,17 @@ function Archive() {
     const next = wrap(i + dir, n)
     const el = cards.current[dir === 1 ? i : next] // the print that travels between the top and the back
     if (el?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const top = { transform: STACK[0], zIndex: 9 }, back = { transform: STACK[Math.min(n - 1, 3)], zIndex: 0 }
-      const out = 'translateX(104%) rotate(10deg)'
-      const path = [top, { transform: out, zIndex: 9, offset: .5 }, { transform: out, zIndex: 0, offset: .51 }, back]
-      el.animate(dir === 1 ? path : [back, { transform: out, zIndex: 0, offset: .49 }, { transform: out, zIndex: 9, offset: .5 }, top], { duration: 260, easing: 'cubic-bezier(.4,0,.3,1)' })
+      // Two halves: out to the side, then back in. Which print is on top is set as a plain style between the halves,
+      // not animated: phones run the movement on the graphics chip and can apply an animated stacking order late.
+      const top = STACK[0], back = STACK[Math.min(n - 1, 3)], out = 'translateX(104%) rotate(10deg)'
+      const [from, to, zOut] = dir === 1 ? [top, back, '9'] : [back, top, '0']
+      el.getAnimations().forEach(a => a.cancel())
+      el.style.zIndex = zOut
+      el.animate([{ transform: from }, { transform: out }], { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.then(a => {
+        el.style.zIndex = ''
+        el.animate([{ transform: out }, { transform: to }], { duration: 130, easing: 'cubic-bezier(0,0,.3,1)' })
+        a.cancel()
+      }).catch(() => { el.style.zIndex = '' })
     }
     setI(next)
   }
@@ -203,7 +210,7 @@ function Archive() {
         <div className="hm-stack" onClick={() => go(1)}>
           {items.map((a, k) => (
             <div key={a.image} ref={el => { cards.current[k] = el }} className="hm-print" data-pos={Math.min(wrap(k - i, n), 3)}>
-              <img src={a.image} alt="" loading={k ? 'lazy' : undefined} />
+              <img src={a.image} alt="" />
             </div>
           ))}
         </div>

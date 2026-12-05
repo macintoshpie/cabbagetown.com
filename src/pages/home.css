@@ -101,16 +101,17 @@
 .hm-read { background: var(--ink); color: #fff !important; margin-top: var(--s-4); }
 @media (min-width: 861px) { .hm-covers { width: 322px; height: 356px; } .hm-cover { width: 266px; } .hm-cover.hm-back { left: 54px; } }
 @media (max-width: 560px) {
-  .hm-paper-row { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
-  .hm-covers { width: 262px; height: 290px; } .hm-cover { width: 212px; }
+  .hm-paper-row { flex-direction: column; align-items: flex-start; gap: var(--s-5); width: 100%; }
+  .hm-covers { width: 262px; height: 290px; align-self: center; left: -3px; } /* the tilted pair sits a touch right of its box */ .hm-cover { width: 212px; }
   @media (max-width: 340px) { .hm-covers { width: 236px; height: 262px; } .hm-cover { width: 190px; } .hm-cover.hm-back { left: 40px; } }
 }
 
 /* Photos */
 .hm-archive { grid-column: 7 / 13; grid-row: 2; --bg: var(--plain); overflow: clip; }
 .hm-archive .hm-body { padding-top: var(--s-8); flex: 0; } /* the top print rises about 8px above the stack */
-.hm-stack { display: grid; margin: 0 var(--s-2); cursor: pointer; }
-.hm-print { grid-area: 1 / 1; background: var(--card); padding: var(--s-2); border-radius: var(--r-s); box-shadow: var(--lift); transition: transform .2s cubic-bezier(.3,1.2,.5,1); }
+.hm-stack { display: grid; margin: 0 var(--s-2); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.hm-print { grid-area: 1 / 1; background: var(--card); padding: var(--s-2); border-radius: var(--r-s); box-shadow: var(--lift); transition: transform .2s cubic-bezier(.3,1.2,.5,1); will-change: transform; }
+.hm-print img { -webkit-touch-callout: none; pointer-events: none; }
 .hm-print img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
 /* the lowest print hangs about 24px below the stack; the caption clears it */
 .hm-cap { margin: var(--s-12) 0 0; font-size: var(--t-sm); font-weight: 500; min-height: 1.5em; }
