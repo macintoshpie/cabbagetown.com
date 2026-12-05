@@ -41,20 +41,6 @@ Wander, wonder and relax. Help support Cabbagetown Park. Check out events below.
 
 ---
 
-# Playscape Happenings Recap
-
-- **November 2026: Merch Sales and Supporting the Kid’s Tent at Chomp!** We got the word out on all the great things we’re planning for the park! We had over 100 kids join the fun!
-- **August 2026: Sunset Social: A Night for Cabbagetown**
-
-  What a night! Cabbagetown neighbors, friends, and local businesses came together for **Sunset Social**, an evening filled with great food, drinks, music, community, and plenty of friendly bidding. Thanks to the incredible generosity of everyone who donated, attended, volunteered, and raised a paddle, we’re thrilled to share that **more than $15,000 was raised for Cabbagetown Playscapes and improvements to our neighborhood park!**
-
-  This is what Cabbagetown does best—**neighbors showing up for neighbors and investing in the place we all call home.** Thank you for making it such a memorable night and helping us bring the next chapter of Cabbagetown Park to life! Pictures are shared below.
-- **June 2026: Request for Proposal (RFP) Received from Playscape Firms** We received three RFPs to refresh and redesign the playscape equipment at Cabbagetown Park. We’ll select and move forward with one firm - approved in the September monthly neighborhood meeting.
-- **May 2026: A Spring Evening at the Park** Treats and fun to usher in summer!
-- **February 2026: Cabbagetown Kid’s Fun Run!** The neighborhood kids laced up their shoes to raise over $1,500 dollars to support our park goal!
-- **October 2025: Official launch of our Fundraising Campaign** We’re excited about our plans, but need to raise over $500,000 to achieve our goals!
-- **August 2025:Park Pride’s Park Design Workshop** Through [Park Pride’s](https://parkpride.org/event/2025-park-design-workshop/) Park Design Workshop, we were paired with Gresham Smith, a landscape architecture firm, which volunteered its time and expertise to create conceptual plans to reimagine gathering spaces at Cabbagetown Park. Check out the plans in slides below!
-
 **Sunset Social Silent Auction**
 
 ![2D7A6000.jpg](https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1788747213984-3B3XE5JYNV690F5X75Z5/2D7A6000.jpg?format=1000w)

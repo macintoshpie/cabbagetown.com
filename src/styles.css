@@ -94,6 +94,7 @@ a.card:hover { text-decoration: none; border-color: var(--gold); }
 .event-page .event-layout { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1rem; }
 @media (min-width: 720px) { .event-page .event-layout { grid-template-columns: 320px 1fr; } }
 .event-image { border-radius: 6px; border: 1px solid var(--rule); }
+.post-image { display: block; width: 100%; max-width: 560px; margin: var(--s-4) 0; }
 
 /* posts */
 .post-list, .plain-list, .action-list, .attachments { list-style: none; margin: 0; padding: 0; }

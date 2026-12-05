@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Event, fmtDate, fmtMonth, fmtTime, home, now, organizations, page, posts, program, programHref, programs, upcoming, venue, videoLink, videoNote,
+  Event, fmtDate, fmtMonth, fmtTime, home, news, now, organizations, page, postDate, posts, program, programHref, programs, upcoming, venue, videoLink, videoNote,
 } from '../content'
 import Zoom from '../components/Zoom'
 import './home.css'
@@ -223,6 +223,43 @@ function Archive() {
 }
 
 
+// News: the newest updates from any group, from the last year. At most three per project, so a weekly log can't fill the block.
+// Rows are built like the calendar's: a square on the left (here a picture), then a small label, the title, and a line of text.
+function News() {
+  const yearAgo = new Date(now().getTime() - 365 * 864e5).toISOString().slice(0, 10)
+  const seen: Record<string, number> = {}
+  const list = news.filter(p => p.date >= yearAgo).filter(p => { const k = p.programs[0] ?? p.slug; seen[k] = (seen[k] ?? 0) + 1; return seen[k] <= 3 }).slice(0, 5)
+  if (!list.length) return null
+  return (
+    <section className="hm-obj hm-news">
+      <h2 className="hm-title">News</h2>
+      <ul className="hm-body">
+        {list.map(p => {
+          const about = programs.find(x => x.slug === p.programs[0])
+          // the short name people say: "Amphitheatre", "Playscapes"
+          const from = about ? about.slug.replace(/-/g, ' ') : organizations.find(o => o.slug === p.organization)?.shortName
+          const img = p.image || about?.hero
+          const text = plain(p.body)
+          return (
+            <li key={p.slug}>
+              <Link to={`/posts/${p.slug}`}>
+                {img ? <img src={img.replace('1000w', '300w')} alt="" /> : <i />}
+                <span>
+                  <small>{postDate(p, { month: 'short', day: 'numeric' })}{from && ` · ${from}`}</small>
+                  <b>{p.title}</b>
+                  {/* a short update is shown as it is; a long one has its title */}
+                  {text.length <= 240 && <span className="hm-news-text">{text}</span>}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="hm-edge"><Link to="/news">All news <span>→</span></Link></div>
+    </section>
+  )
+}
+
 // A project under way, as a status: what it is, when it was last updated, and two things to do.
 // Shown only while the project has had an update in the last 60 days. Week-by-week history is on its page.
 function RightNow() {
@@ -244,7 +281,7 @@ function RightNow() {
                 <p>{p.summary}</p>
                 <div className="hm-now-acts">
                   {latest
-                    ? <Link to={`/posts/${latest.slug}`}>Latest update · {fmtDate(latest.date + 'T12:00:00', { month: 'short', day: 'numeric' })}</Link>
+                    ? <Link to={`/posts/${latest.slug}`}>Latest update · {postDate(latest, { month: 'short', day: 'numeric' })}</Link>
                     : <Link to={programHref(p)}>About the project</Link>}
                   {give && <a className="hm-give" href={give.url} target="_blank" rel="noreferrer">Donate</a>}
                 </div>
@@ -265,6 +302,7 @@ export default function Home() {
       <div className="hm-stage">
         <WhatsOn />
         <Paper />
+        <News />
         <Archive />
         <RightNow />
         <section className="hm-obj hm-how">

@@ -122,7 +122,22 @@
 .hm-archive .hm-time { margin-top: var(--s-1); }
 
 /* In the works */
-.hm-now { grid-column: 1 / 13; grid-row: 3; --bg: var(--brick); }
+/* ---------- news ---------- */
+/* rows share the calendar's anatomy: a 64px square, then label, title, a line of text; 8px of their own padding.
+   A light block: dark green is kept for today's event and the footer. */
+.hm-news { grid-column: 1 / 13; grid-row: 3; --bg: var(--sky); align-self: stretch; --tile: 64px; }
+.hm-news .hm-body { list-style: none; margin: 0; padding: var(--s-4) var(--s-4) var(--pad); display: grid; gap: var(--s-1); align-content: start; }
+.hm-news li a { display: grid; grid-template-columns: var(--tile) 1fr; gap: var(--s-4); align-items: start; padding: var(--s-2); border-radius: var(--r-l); text-decoration: none; color: inherit; }
+@media (hover: hover) { .hm-news li a:hover { background: rgba(23,38,27,.06); } } /* no fade: it's a button */
+.hm-news li a > img, .hm-news li a > i { width: var(--tile); height: var(--tile); object-fit: cover; border-radius: var(--r-m); display: block; background: rgba(23,38,27,.08); }
+.hm-news li a > span { display: block; min-width: 0; padding-top: 2px; }
+.hm-news small { display: block; font-size: var(--t-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+.hm-news b { display: block; font-family: var(--head); font-size: var(--t-md); font-weight: 600; line-height: 1.2; margin-top: 2px; }
+.hm-news-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: var(--t-sm); color: var(--soft); margin-top: 2px; }
+@media (max-width: 1099px) { .hm-news li:nth-child(n+5) { display: none; } } /* the fifth fills the height beside Photos on wide screens only */
+@media (max-width: 560px) { .hm-news { --tile: 56px; } .hm-news .hm-body { padding: var(--s-4) var(--s-2) var(--pad); } }
+
+.hm-now { grid-column: 1 / 13; grid-row: 4; --bg: var(--brick); }
 .hm-now .hm-body { list-style: none; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
 .hm-now li { display: grid; grid-template-columns: 160px 1fr; gap: var(--s-4); align-items: start; }
 .hm-now li:only-child { grid-column: 1 / -1; grid-template-columns: 300px 1fr; gap: var(--s-8); align-items: center; }
@@ -139,7 +154,7 @@
 }
 
 /* How do I… */
-.hm-how { grid-column: 1 / 13; --bg: var(--plain); }
+.hm-how { grid-column: 1 / 13; grid-row: 5; --bg: var(--plain); }
 .hm-how .hm-body { padding-top: var(--s-3); } /* each line carries 12px of its own */
 .hm-how ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s-6); }
 .hm-how li a { display: flex; justify-content: space-between; gap: var(--s-2); font-weight: 600; padding: var(--s-3) 0; border-top: 2px solid var(--card); }
@@ -152,10 +167,11 @@
   .hm-paper { grid-column: 9 / 13; grid-row: 1; }
   .hm-paper-row { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   .hm-covers { width: 290px; height: 318px; } .hm-cover { width: 236px; } .hm-cover.hm-back { left: 50px; }
-  .hm-archive { grid-column: 1 / 7; grid-row: 2; }
-  .hm-now { grid-column: 7 / 13; grid-row: 2; align-self: stretch; }
-  .hm-now .hm-body { grid-template-columns: 1fr; align-content: start; }
-  .hm-how { grid-row: 3; }
+  .hm-news { grid-column: 1 / 7; grid-row: 2; }
+  .hm-news .hm-body { gap: var(--s-2); }
+  .hm-archive { grid-column: 7 / 13; grid-row: 2; }
+  .hm-now { grid-row: 3; }
+  .hm-how { grid-row: 4; }
   /* the calendar is narrower here, so the words and the poster each get their own side of the open card:
      a fixed square poster, and a title column that is the same width open or closed so nothing re-wraps */
   /* same 8px inset as the date tile on three sides; cropped from the top, where posters put their title */

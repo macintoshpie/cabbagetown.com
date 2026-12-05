@@ -17,6 +17,7 @@ export interface Page { slug: string; title: string; section: string; summary: s
 export interface Post {
   slug: string; title: string; date: string; kind: string; organization: string | null; programs: string[]
   body: string; attachments: Attachment[]; event?: string | null; featured: boolean
+  image?: string; link?: { label: string; url: string }
 }
 export interface Event {
   slug: string; title: string; start: string; end: string; allDay: boolean; datePrecision: string
@@ -44,6 +45,14 @@ export const organizations = data.organizations
 export const programs = data.programs
 export const pages = data.pages
 export const posts = data.posts.slice().sort((a, b) => b.date.localeCompare(a.date))
+// News: short dated posts from any group. Agendas and newspaper issues have their own lists.
+export const news = posts.filter(p => ['update', 'report', 'document'].includes(p.kind))
+// A post's date may be a day (2026-11-16) or only a month (2026-11), when that is all anyone recorded.
+export const postDate = (p: Post, opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }) => {
+  const monthOnly = p.date.length === 7
+  const { day: _d, weekday: _w, ...rest } = opts
+  return new Date(monthOnly ? p.date + '-15T12:00:00' : p.date + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/New_York', ...(monthOnly ? rest : opts) })
+}
 export const events = data.events.slice().sort((a, b) => a.start.localeCompare(b.start))
 
 export const org = (slug: string | null | undefined) => organizations.find(o => o.slug === slug)

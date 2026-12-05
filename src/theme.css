@@ -1,10 +1,10 @@
 /* Theme variables for the whole site, and the sets the pickers switch between (see theme.ts).
-   Colours: --page behind everything, --card for the lightest surfaces, --green the calendar, --paper the paper block,
+   Colours: --page behind everything, --card for the lightest surfaces, --green the calendar, --paper the paper block, --sky the news block,
    --brick the project block, --plain the quiet blocks, --green-deep for today and dark surfaces, --yellow the accent. */
 .site {
   /* the chosen look: Mill slab type, Brick and kudzu colours */
   --head: 'Besley', Georgia, serif; --text: 'Libre Franklin', system-ui, sans-serif; --head-track: -.01em; --head-case: none;
-  --page: #fbf7ef; --card: #fffdf8; --ink: #2a1f1a; --green: #b5d39a; --green-2: #9cc27d; --green-deep: #2d5a36; --yellow: #efc15a; --paper: #efc15a; --brick: #d98566; --plain: #ece4d4;
+  --page: #fbf7ef; --card: #fffdf8; --ink: #2a1f1a; --green: #b5d39a; --green-2: #9cc27d; --green-deep: #2d5a36; --yellow: #efc15a; --paper: #efc15a; --brick: #d98566; --plain: #ece4d4; --sky: #cfdde6;
   --soft: color-mix(in srgb, var(--ink) 74%, var(--page));
   /* One scale for the redesigned pages. Six type sizes besides the 16px body, eight gaps, three corners plus the block's. */
   --t-xs: 13px; --t-sm: 15px; --t-md: 18px; --t-lg: 22px; --t-xl: 28px; --t-2xl: 44px;
@@ -25,7 +25,7 @@
 [data-font="seventies"] .site { --head: 'Caprasimo', Georgia, serif; --text: 'Figtree', system-ui, sans-serif; --head-track: 0; }
 
 /* palettes */
-[data-pal="original"] .site { --page: #ffffff; --card: #ffffff; --ink: #17261b; --green: #c6e9b8; --green-2: #a8d597; --green-deep: #1f5c3c; --yellow: #ffd84d; --paper: #ffd84d; --brick: #f3a68b; --plain: #f1f2ee; }
+[data-pal="original"] .site { --page: #ffffff; --card: #ffffff; --ink: #17261b; --green: #c6e9b8; --green-2: #a8d597; --green-deep: #1f5c3c; --yellow: #ffd84d; --paper: #ffd84d; --brick: #f3a68b; --plain: #f1f2ee; --sky: #d3e6f5; }
 [data-pal="gold"] .site { --page: #fffdf8; --card: #fffefb; --ink: #2b2118; --green: #eedcab; --green-2: #e2c98a; --green-deep: #4a3413; --yellow: #d9a441; --paper: #d9a441; --brick: #e6b79c; --plain: #f1ece2; }
 [data-pal="mural"] .site { --page: #ffffff; --card: #ffffff; --ink: #141414; --green: #86dcc8; --green-2: #63c9b2; --green-deep: #22358f; --yellow: #ffd23f; --paper: #ffd23f; --brick: #ff8a73; --plain: #eeeeea; }
 [data-pal="newsprint"] .site { --page: #f6f3ec; --card: #fffdf7; --ink: #1c1c1a; --green: #e4dfd2; --green-2: #d5cfbf; --green-deep: #1c1c1a; --yellow: #e5502f; --paper: #dcd6c6; --brick: #e4dfd2; --plain: #ece8de; }

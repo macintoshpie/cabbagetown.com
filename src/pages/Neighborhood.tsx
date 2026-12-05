@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { fmtDate, page, posts, program, programHref, programs } from '../content'
+import { page, postDate, posts, program, programHref, programs } from '../content'
 import './home.css'
 import './neighborhood.css'
 
@@ -51,7 +51,7 @@ export default function Neighborhood() {
                     <p>{p.summary}</p>
                     <div className="hm-now-acts">
                       <Link to={programHref(p)}>About the project</Link>
-                      {latest && <Link to={`/posts/${latest.slug}`}>Latest update · {fmtDate(latest.date + 'T12:00:00', { month: 'short', day: 'numeric' })}</Link>}
+                      {latest && <Link to={`/posts/${latest.slug}`}>Latest update · {postDate(latest, { month: 'short', day: 'numeric' })}</Link>}
                       {give && <a className="hm-give" href={give.url} target="_blank" rel="noreferrer">Donate</a>}
                     </div>
                   </div>

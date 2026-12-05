@@ -9,6 +9,7 @@ import OrganizationPage from './pages/OrganizationPage'
 import Meetings from './pages/Meetings'
 import Archive from './pages/Archive'
 import PostPage from './pages/PostPage'
+import News from './pages/News'
 import Neighborhood from './pages/Neighborhood'
 import ContentPage from './pages/ContentPage'
 import GetInvolved from './pages/GetInvolved'
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/agendas" element={<Archive kind="agenda" title="CNIA meeting agendas" intro="Agendas and presenter notes for the monthly CNIA meeting, newest first." />} />
           <Route path="/newspaper" element={<Archive kind="issue" title="Cabbagetown Neighbor" intro="The neighborhood's monthly newspaper. Every issue since 1993 as a PDF." />} />
           <Route path="/posts/:slug" element={<PostPage />} />
+          <Route path="/news" element={<News />} />
           <Route path="/neighborhood" element={<Neighborhood />} />
           <Route path="/neighborhood/:slug" element={<ContentPage />} />
           <Route path="/about" element={<ContentPage slug="about" />} />

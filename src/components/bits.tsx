@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Event, Link as CLink, Post, Program, fmtDate, fmtTime, org, program, programHref, venue, videoLink } from '../content'
+import { Event, Link as CLink, Post, Program, fmtDate, fmtTime, postDate, org, program, programHref, venue, videoLink } from '../content'
 
 export function Prose({ html, className = '' }: { html: string; className?: string }) {
   return <div className={`prose ${className}`} dangerouslySetInnerHTML={{ __html: html }} />
@@ -95,7 +95,7 @@ export function LinkButtons({ links, size = '' }: { links: CLink[]; size?: strin
 export function PostRow({ p }: { p: Post }) {
   return (
     <li className="post-row">
-      <span className="post-date">{fmtDate(p.date, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+      <span className="post-date">{postDate(p)}</span>
       <span>
         <Link to={`/posts/${p.slug}`}>{p.title}</Link>
         {p.attachments?.length > 0 && <span className="muted small"> · {p.attachments.length === 1 ? 'PDF' : `${p.attachments.length} files`}</span>}
