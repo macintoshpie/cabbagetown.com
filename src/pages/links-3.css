@@ -1,0 +1,57 @@
+/* Link indicator experiment 3. On with ?l=3 in the address. Every rule starts with [data-links="3"] .hm.hv6
+
+   The rule: if you can tap it, it has a filled, rounded shape. No underlines, no arrows. Three levels, the same on every block:
+   1. Solid      the one main action in a block ("Read it", "Join online"). Unchanged.
+   2. Surface    a thing you open: a news story, a guide, a project. A patch lighter than its block.
+   3. Quiet      the way to the full list ("Full calendar", "All news"…). A small pill, one faint step off its block.
+   Hover and press step the fill, instantly; press also dips the shape, as the buttons already do. */
+
+/* ---------- 3. Quiet: the way to the full list ---------- */
+/* The link keeps a 44px touch height; the pill drawn inside it is 36px on phones and the whole 32px link where there is a pointer. */
+[data-links="3"] .hm.hv6 .v6-out { position: relative; isolation: isolate; padding: 0 var(--s-3); border-radius: var(--r-m); transition: scale .2s var(--spring); -webkit-tap-highlight-color: transparent; }
+[data-links="3"] .hm.hv6 .v6-out::before { content: ""; position: absolute; z-index: -1; inset: var(--s-1) 0; border-radius: var(--r-m); background: color-mix(in srgb, currentColor 10%, transparent); }
+[data-links="3"] .hm.hv6 .v6-out:hover { text-decoration: none; }
+[data-links="3"] .hm.hv6 .v6-out:hover::before { background: color-mix(in srgb, currentColor 18%, transparent); }
+[data-links="3"] .hm.hv6 .v6-out:active::before { background: color-mix(in srgb, currentColor 24%, transparent); }
+[data-links="3"] .hm.hv6 .v6-out:active { scale: .96; }
+/* on the dark caption bar it is the same fill as the round photo buttons beside it */
+[data-links="3"] .hm.hv6 .v6-cap .v6-out::before { background: color-mix(in srgb, currentColor 14%, transparent); }
+[data-links="3"] .hm.hv6 .v6-cap .v6-out:hover::before { background: color-mix(in srgb, currentColor 26%, transparent); }
+[data-links="3"] .hm.hv6 .v6-cap .v6-out:active::before { background: color-mix(in srgb, currentColor 32%, transparent); }
+/* beside the solid button, a button's gap, not a text link's */
+[data-links="3"] .hm.hv6 .v6-paper .v6-acts { gap: var(--s-2); }
+@media (min-width: 561px) and (hover: hover) {
+  [data-links="3"] .hm.hv6 .v6-out { min-height: 32px; }
+  [data-links="3"] .hm.hv6 .v6-out::before { inset: 0; }
+  /* centred on the 38px chips beside it */
+  [data-links="3"] .hm.hv6 .v6-how > .v6-out { line-height: inherit; margin-block: calc((38px - 32px) / 2); }
+}
+@media (max-width: 860px) {
+  /* centred on the heading's 38px line */
+  [data-links="3"] .hm.hv6 .v6-how > .v6-out { position: absolute; line-height: inherit; top: calc(var(--pad) - (44px - 38px) / 2); margin-block: 0; }
+}
+@media (max-width: 560px) {
+  [data-links="3"] .hm.hv6 .v6-cap .v6-out { display: flex; width: fit-content; margin-top: var(--s-1); }
+}
+
+/* ---------- 2. Surface: things you open ---------- */
+/* News: each story is a row with its own surface, the same white as the guide chips below. No rules between them. */
+[data-links="3"] .hm.hv6 .v6-news { padding-bottom: var(--pad); }
+[data-links="3"] .hm.hv6 .v6-news ul { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+[data-links="3"] .hm.hv6 .v6-news li { display: grid; }
+[data-links="3"] .hm.hv6 .v6-news li a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: var(--s-3) var(--s-4); border-top: 0; border-radius: var(--r-m); background: var(--card); -webkit-tap-highlight-color: transparent; }
+[data-links="3"] .hm.hv6 .v6-news li a:hover { background: color-mix(in srgb, var(--ink) 10%, var(--card)); }
+[data-links="3"] .hm.hv6 .v6-news li a:hover b { text-decoration: none; }
+[data-links="3"] .hm.hv6 .v6-news li a:active { background: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+
+/* Guides: already chips. They only gain the press. */
+[data-links="3"] .hm.hv6 .v6-how li a { transition: scale .2s var(--spring); -webkit-tap-highlight-color: transparent; }
+[data-links="3"] .hm.hv6 .v6-how li a:active { background: color-mix(in srgb, var(--ink) 16%, var(--card)); scale: .96; }
+
+/* Projects: the name and its sentence sit on one lighter panel set into the block, and the whole panel is the link. No extra button. */
+[data-links="3"] .hm.hv6 .v6-proj { --tap: color-mix(in srgb, var(--card) 42%, var(--brick)); }
+[data-links="3"] .hm.hv6 .v6-proj-words { position: relative; margin: var(--s-2); padding: calc(var(--pad) - var(--s-2)); border-radius: var(--r-m); background: var(--tap); }
+[data-links="3"] .hm.hv6 .v6-proj h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-m); }
+[data-links="3"] .hm.hv6 .v6-proj h3 a:hover { text-decoration: none; }
+[data-links="3"] .hm.hv6 .v6-proj:has(a:hover) .v6-proj-words { background: color-mix(in srgb, var(--card) 62%, var(--brick)); }
+[data-links="3"] .hm.hv6 .v6-proj:has(a:active) .v6-proj-words { background: color-mix(in srgb, var(--card) 76%, var(--brick)); }

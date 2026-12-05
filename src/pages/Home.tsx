@@ -5,6 +5,11 @@ import {
 } from '../content'
 import Zoom from '../components/Zoom'
 import './home.css'
+import './home-blocks.css'
+import './links.css'
+import './links-1.css'
+import './links-2.css'
+import './links-3.css'
 
 const resolveImage = (img: string) =>
   img.startsWith('page:') ? page(img.slice(5))?.hero ?? '' : img.startsWith('program:') ? program(img.slice(8))?.hero ?? '' : img
@@ -58,60 +63,56 @@ function EventDetail({ e }: { e: Event }) {
   const host = organizations.find(o => o.slug === e.organization)
   const extra = (join && daysAway(e.start) === 0 && videoNote(e)) || first || (join && daysAway(e.start) > 0 ? 'You can join online on the day.' : '')
   return (
-    <div className="hm-detail">
-      <div className="hm-detail-main">
+    <div className="v6-detail">
+      <div className="v6-detail-main">
         <div>
-          <div className="hm-facts" ref={facts}>{where(e)}{host && ` · ${host.shortName}`}</div>
-          {/* one extra line, so every open card is the same height: what you need to get in today, else the description, else that you can join online */}
-          {extra && <p className="hm-desc" style={{ WebkitLineClamp: 4 - placeLines }}>{extra}</p>}
+          <div className="v6-facts" ref={facts}>{where(e)}{host && ` · ${host.shortName}`}</div>
+          {extra && <p className="v6-desc" style={{ WebkitLineClamp: 4 - placeLines }}>{extra}</p>}
         </div>
-        {img && <Zoom src={img} label={`${e.title} poster`} />}
+        {img && <Zoom className="v6-thumb" src={img} label={`${e.title} poster`} />}
       </div>
-      <div className="hm-detail-acts">
-        {join && daysAway(e.start) === 0 && <a className="hm-primary" href={join} target="_blank" rel="noreferrer">Join online</a>}
-        <Link to={`/events/${e.slug}`}>Full details</Link>
+      <div className="v6-acts">
+        {join && daysAway(e.start) === 0 && <a className="v6-btn v6-primary" href={join} target="_blank" rel="noreferrer">Join online</a>}
+        <Link className="v6-btn" to={`/events/${e.slug}`}>Full details</Link>
         {/* not on the day itself: by then it is today, and Join online takes its place */}
-        {daysAway(e.start) > 0 && <a href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>}
+        {daysAway(e.start) > 0 && <a className="v6-btn" href={icsHref(e)} download={`${e.slug}.ics`}>Add to calendar</a>}
       </div>
     </div>
   )
 }
 
-// One list. The row itself grows into the card: its name gets bigger and the detail unfolds under it.
-// One item is open at a time; the next thing is open to begin with.
-// The dark fill is kept for today, so a dark row means something is on now.
+// The hero. Dates are set as type, not tiles; the open event gets the big numeral and its poster as the card's right side.
+// One item is open at a time. On wide screens a closed row and an open card each have one fixed height,
+// so the block is the same size whichever is open. The dark fill is kept for today.
 function WhatsOn() {
   const list = upcoming().slice(0, 4)
   const [open, setOpen] = useState(0)
   return (
-    <section className="hm-obj hm-cal">
-      <h2 className="hm-title">Coming up</h2>
-      <div className="hm-body">
-        {!list.length && <p className="hm-none">Nothing on the calendar right now.</p>}
-        <ul className="hm-events">
-          {list.map((e, k) => {
-            const today = daysAway(e.start) === 0
-            return (
-              <li key={e.slug} className={`${k === open ? 'hm-open' : ''} ${today ? 'hm-today' : ''}`}>
-                <button className="hm-row" aria-expanded={k === open} onClick={() => setOpen(k)}>
-                  <span className="hm-day"><small>{fmtDate(e.start, { month: 'short' })}</small><b>{fmtDate(e.start, { day: 'numeric' })}</b></span>
-                  <span>
-                    {today && <span className="hm-far">{todayWord(e)}</span>}
-                    <span className="hm-t">{e.title}</span>
-                    {/* one time line in both states; opening only adds the end time */}
-                    <span className="hm-m">{dayWords(e)} · {e.allDay ? 'All day' : <>{fmtTime(e.start)}<span className="hm-to"> to {fmtTime(e.end)}</span></>}</span>
-                  </span>
-                  <span className="hm-chev" aria-hidden>›</span>
-                </button>
-                <div className="hm-more" aria-hidden={k !== open}><div><EventDetail e={e} /></div></div>
-                {/* wide screens: the poster is the card's right half, as tall as the card */}
-                {poster(e) && <Zoom className="hm-poster" src={poster(e)} label={`${e.title} poster`} />}
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-      <div className="hm-edge"><Link to="/events">Full calendar <span>→</span></Link></div>
+    <section className="v6-b v6-cal">
+      <header className="v6-head">
+        <h2>Coming up</h2>
+        <Link className="v6-out" to="/events">Full calendar</Link>
+      </header>
+      {!list.length && <p className="v6-none">Nothing on the calendar right now.</p>}
+      <ul className="v6-events">
+        {list.map((e, k) => {
+          const today = daysAway(e.start) === 0
+          return (
+            <li key={e.slug} className={`v6-ev ${k === open ? 'is-open' : ''} ${today ? 'is-today' : ''}`}>
+              <button className="v6-row" aria-expanded={k === open} onClick={() => setOpen(k)}>
+                <span className="v6-num"><small>{fmtDate(e.start, { month: 'short' })}</small><b>{fmtDate(e.start, { day: 'numeric' })}</b></span>
+                <span className="v6-words">
+                  <span className="v6-t">{e.title}</span>
+                  <span className="v6-m">{today ? <b>{todayWord(e)}</b> : dayWords(e)} · {e.allDay ? 'All day' : <>{fmtTime(e.start)}<span className="v6-to"> to {fmtTime(e.end)}</span></>}</span>
+                </span>
+                <span className="v6-chev" aria-hidden>›</span>
+              </button>
+              <div className="v6-more" aria-hidden={k !== open}><div><EventDetail e={e} /></div></div>
+              {poster(e) && <Zoom className="v6-poster" src={poster(e)} label={`${e.title} poster`} />}
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -129,8 +130,8 @@ function Cover({ slug, year }: { slug: string; year?: string }) {
   )
 }
 
-// The cover is the block. This month's issue is in front; the one from 20 years ago peeks out behind it.
-// Tapping the cover in front opens it; tapping the one behind brings it forward. Same rule as the archive stack.
+// No title: the cover says what it is. This month's issue is in front; the one from 20 years ago runs off the block's edge behind it.
+// Tapping the cover in front opens it; tapping the one behind brings it forward.
 function Paper() {
   const [oldFront, setOldFront] = useState(false)
   const issues = posts.filter(p => p.kind === 'issue')
@@ -142,178 +143,125 @@ function Paper() {
   const shown = oldFront && old ? old : current
   const pick = (wantOld: boolean) => (e: React.MouseEvent) => { if (oldFront !== wantOld) { e.preventDefault(); setOldFront(wantOld) } }
   return (
-    <section className="hm-obj hm-paper">
-      <h2 className="hm-title">Cabbagetown Neighbor</h2>
-      <div className="hm-body">
-        <div className="hm-paper-row">
-          <div className="hm-covers">
-            {old && (
-              <a className={`hm-cover hm-old ${oldFront ? '' : 'hm-back'}`} href={pdf(old)} target="_blank" rel="noreferrer"
-                aria-label={oldFront ? `Read ${old.title}` : `Show the ${old.date.slice(0, 4)} issue`} onClick={pick(true)}><Cover slug={old.slug} year={old.date.slice(0, 4)} /></a>
-            )}
-            <a className={`hm-cover ${oldFront ? 'hm-back' : ''}`} href={pdf(current)} target="_blank" rel="noreferrer"
-              aria-label={oldFront ? "Show this month's issue" : `Read ${current.title}`} onClick={pick(false)}><Cover slug={current.slug} /></a>
-          </div>
-          <div className="hm-paper-words">
-            <div className="hm-paper-title">{fmtMonth(shown.date)}</div>
-            <div className="hm-paper-sub">{shown !== current ? `${years} years ago` : current.date.slice(0, 7) === now().toISOString().slice(0, 7) ? 'This month' : 'Latest issue'}</div>
-            <a className="hm-read" href={pdf(shown)} target="_blank" rel="noreferrer">Read it</a>
-          </div>
+    <section className="v6-b v6-paper">
+      <div className="v6-covers">
+        {old && (
+          <a className={`v6-cover v6-old ${oldFront ? '' : 'is-back'}`} href={pdf(old)} target="_blank" rel="noreferrer"
+            aria-label={oldFront ? `Read ${old.title}` : `Show the ${old.date.slice(0, 4)} issue`} onClick={pick(true)}><Cover slug={old.slug} year={old.date.slice(0, 4)} /></a>
+        )}
+        <a className={`v6-cover ${oldFront ? 'is-back' : ''}`} href={pdf(current)} target="_blank" rel="noreferrer"
+          aria-label={oldFront ? "Show this month's issue" : `Read ${current.title}`} onClick={pick(false)}><Cover slug={current.slug} /></a>
+      </div>
+      <div className="v6-paper-words">
+        <h2 className="v6-label">Cabbagetown Neighbor</h2>
+        <div className="v6-paper-title">{fmtMonth(shown.date)}</div>
+        <div className="v6-paper-sub">{shown !== current ? `${years} years ago` : current.date.slice(0, 7) === now().toISOString().slice(0, 7) ? 'This month' : 'Latest issue'}</div>
+        <div className="v6-acts">
+          <a className="v6-btn v6-ink" href={pdf(shown)} target="_blank" rel="noreferrer">Read it</a>
+          <Link className="v6-out" to="/newspaper">Every issue</Link>
         </div>
       </div>
-      <div className="hm-edge"><Link to="/newspaper">Every issue <span>→</span></Link></div>
     </section>
   )
 }
 
-function Arrows({ label, onLeft, onRight }: { label: string; onLeft: () => void; onRight: () => void }) {
-  return (
-    <div className="hm-time">
-      <span className="hm-pos">{label}</span>
-      <button aria-label="Previous" onClick={onLeft}>←</button>
-      <button aria-label="Next" onClick={onRight}>→</button>
-    </div>
-  )
-}
-
-// A stack of prints. Next sends the top print out to the right and round to the back; previous is the same move run backwards.
-// The index changes on the tap itself, so the caption, count and link never wait for the motion, and fast taps just overlap.
-const STACK = ['rotate(-1.5deg)', 'rotate(2.5deg) translate(8px, 5px)', 'rotate(-4deg) translate(-6px, 7px)', 'rotate(-4deg) translate(-6px, 7px)'] // matches .hm-print[data-pos] in home.css
+// The picture is the block. Its name and place in the set sit on it as corner labels; the caption is the dark strip under it.
+// Tapping the picture, or the arrows, moves through the set; both loop.
 function Archive() {
   const items = home.archive.map(a => ({ ...a, image: resolveImage(a.image) })).filter(a => a.image)
   const n = items.length
   const [i, setI] = useState(0)
-  const cards = useRef<(HTMLDivElement | null)[]>([])
   if (!n) return null
-  const go = (dir: 1 | -1) => {
-    const next = wrap(i + dir, n)
-    const el = cards.current[dir === 1 ? i : next] // the print that travels between the top and the back
-    if (el?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Two halves: out to the side, then back in. Which print is on top is set as a plain style between the halves,
-      // not animated: phones run the movement on the graphics chip and can apply an animated stacking order late.
-      const top = STACK[0], back = STACK[Math.min(n - 1, 3)], out = 'translateX(104%) rotate(10deg)'
-      const [from, to, zOut] = dir === 1 ? [top, back, '9'] : [back, top, '0']
-      el.getAnimations().forEach(a => a.cancel())
-      el.style.zIndex = zOut
-      el.animate([{ transform: from }, { transform: out }], { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.then(a => {
-        el.style.zIndex = ''
-        el.animate([{ transform: out }, { transform: to }], { duration: 130, easing: 'cubic-bezier(0,0,.3,1)' })
-        a.cancel()
-      }).catch(() => { el.style.zIndex = '' })
-    }
-    setI(next)
-  }
+  const go = (dir: 1 | -1) => setI(wrap(i + dir, n))
   return (
-    <section className="hm-obj hm-archive">
-      <h2 className="hm-title">Photos</h2>
-      <div className="hm-body">
-        <div className="hm-stack" onClick={() => go(1)}>
-          {items.map((a, k) => (
-            <div key={a.image} ref={el => { cards.current[k] = el }} className="hm-print" data-pos={Math.min(wrap(k - i, n), 3)}>
-              <img src={a.image} alt="" />
-            </div>
-          ))}
-        </div>
-        <p className="hm-cap">{items[i].caption}</p>
-        <Arrows label={`${i + 1} of ${n}`} onLeft={() => go(-1)} onRight={() => go(1)} />
+    <section className="v6-b v6-photos">
+      <h2 className="sr-only">Photos</h2>
+      <div className="v6-frame" onClick={() => go(1)}>
+        {items.map((a, k) => <img key={a.image} src={a.image} alt="" className={k === i ? 'is-on' : ''} />)}
       </div>
-      <div className="hm-edge"><Link to={items[i].link}>{items[i].linkLabel} <span>→</span></Link></div>
+      <div className="v6-capbar">
+        <p className="v6-cap">
+          {items[i].caption}
+          <Link className="v6-out" to={items[i].link}>{items[i].linkLabel}</Link>
+        </p>
+        <div className="v6-arrows">
+          <span className="v6-count">{i + 1} of {n}</span>
+          <button aria-label="Previous" onClick={() => go(-1)}>←</button>
+          <button aria-label="Next" onClick={() => go(1)}>→</button>
+        </div>
+      </div>
     </section>
   )
 }
 
-
 // News: the newest updates from any group, from the last year. At most three per project, so a weekly log can't fill the block.
-// Rows are built like the calendar's: a square on the left (here a picture), then a small label, the title, and a line of text.
+// A plain typographic list: no pictures, a rule between items, the way out as the last line.
 function News() {
   const yearAgo = new Date(now().getTime() - 365 * 864e5).toISOString().slice(0, 10)
   const seen: Record<string, number> = {}
   const list = news.filter(p => p.date >= yearAgo).filter(p => { const k = p.programs[0] ?? p.slug; seen[k] = (seen[k] ?? 0) + 1; return seen[k] <= 3 }).slice(0, 5)
   if (!list.length) return null
   return (
-    <section className="hm-obj hm-news">
-      <h2 className="hm-title">News</h2>
-      <ul className="hm-body">
+    <section className="v6-b v6-news">
+      <div className="v6-head"><h2>News</h2><Link className="v6-out" to="/news">All news</Link></div>
+      <ul>
         {list.map(p => {
           const about = programs.find(x => x.slug === p.programs[0])
           // the short name people say: "Amphitheatre", "Playscapes"
           const from = about ? about.slug.replace(/-/g, ' ') : organizations.find(o => o.slug === p.organization)?.shortName
-          const img = p.image || about?.hero
-          const text = plain(p.body)
           return (
             <li key={p.slug}>
               <Link to={`/posts/${p.slug}`}>
-                {img ? <img src={img.replace('1000w', '300w')} alt="" /> : <i />}
-                <span>
-                  <small>{postDate(p, { month: 'short', day: 'numeric' })}{from && ` · ${from}`}</small>
-                  <b>{p.title}</b>
-                  {/* a short update is shown as it is; a long one has its title */}
-                  {text.length <= 240 && <span className="hm-news-text">{text}</span>}
-                </span>
+                <small><span>{postDate(p, { month: 'short', day: 'numeric' })}</span>{from && <span>{from}</span>}</small>
+                <b>{p.title}</b>
               </Link>
             </li>
           )
         })}
       </ul>
-      <div className="hm-edge"><Link to="/news">All news <span>→</span></Link></div>
     </section>
   )
 }
 
-// A project under way, as a status: what it is, when it was last updated, and two things to do.
-// Shown only while the project has had an update in the last 60 days. Week-by-week history is on its page.
+// Projects under way: one block each: the project's photo, its name and a sentence. The photo and the name open its page, where giving lives. Their news is in the News block and on their own page.
 function RightNow() {
   // Every project that is under way, however long since it last posted. Real projects go quiet for months.
   const list = programs.filter(x => x.kind === 'project' && x.status === 'active')
   if (!list.length) return null
   return (
-    <section className="hm-obj hm-now">
-      <h2 className="hm-title">In the works</h2>
-      <ul className="hm-body">
-        {list.map(p => {
-          const latest = posts.find(u => u.programs.includes(p.slug)) // newest first
-          const give = p.links.find(l => l.kind === 'donate' && /^https?:/.test(l.url))
-          return (
-            <li key={p.slug}>
-              {p.hero && <img src={p.hero.replace('1000w', '500w')} alt="" />}
-              <div>
-                <h3><Link to={programHref(p)}>{p.name}</Link></h3>
-                <p>{p.summary}</p>
-                <div className="hm-now-acts">
-                  {latest
-                    ? <Link to={`/posts/${latest.slug}`}>Latest update · {postDate(latest, { month: 'short', day: 'numeric' })}</Link>
-                    : <Link to={programHref(p)}>About the project</Link>}
-                  {give && <a className="hm-give" href={give.url} target="_blank" rel="noreferrer">Donate</a>}
-                </div>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      <div className="hm-edge"><Link to="/neighborhood">The neighborhood <span>→</span></Link></div>
-    </section>
+    <>
+      <h2 className="sr-only">In the works</h2>
+      {list.map(p => {
+        return (
+          <section key={p.slug} className={`v6-b v6-proj ${list.length % 2 ? 'is-odd' : ''}`}>
+            <Link className="v6-proj-pic" to={programHref(p)} tabIndex={-1} aria-hidden>{p.hero && <img src={p.hero} alt="" />}</Link>
+            <div className="v6-proj-words">
+              <h3><Link to={programHref(p)}>{p.name}</Link></h3>
+              <p>{p.summary}</p>
+            </div>
+          </section>
+        )
+      })}
+    </>
   )
 }
 
 export default function Home() {
   return (
-    <div className="hm">
+    <div className="hm hv6">
       <h1 className="sr-only">Cabbagetown</h1>
-      <div className="hm-stage">
+      <div className="v6-stage">
         <WhatsOn />
         <Paper />
         <News />
         <Archive />
         <RightNow />
-        <section className="hm-obj hm-how">
-          <h2 className="hm-title">How do I…</h2>
-          <div className="hm-body">
-            <ul>{home.resources.map(r => <li key={r.link}><Link to={r.link}>{r.label} <span>→</span></Link></li>)}</ul>
-          </div>
-          <div className="hm-edge"><Link to="/neighborhood">All guides <span>→</span></Link></div>
+        <section className="v6-b v6-how">
+          <h2>How do I…</h2>
+          <ul>{home.resources.map(r => <li key={r.link}><Link to={r.link}>{r.label}</Link></li>)}</ul>
+          <Link className="v6-out" to="/neighborhood">All guides</Link>
         </section>
       </div>
-
     </div>
   )
 }

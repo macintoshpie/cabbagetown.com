@@ -1,0 +1,54 @@
+/* Link indicator experiment 1: underlines. On with ?l=1 in the address. Every rule starts with [data-links="1"] .hm.hv6
+   The rule: a thing you can press is either a shape or a line. Buttons and chips have a fill, so they stay as they are.
+   Words that sit bare on a block and take you to another page carry one underline: 2px, set a little below the letters,
+   in the text's own colour at part strength. It goes to full strength the moment you point at it or press it.
+   Nothing else on the page is underlined, and there are no arrows. */
+
+[data-links="1"] .hm.hv6 { --ul: color-mix(in srgb, currentColor 38%, transparent); }
+
+/* the line, at rest: the "see the full list" links, the news titles, the project names */
+[data-links="1"] .hm.hv6 .v6-out,
+[data-links="1"] .hm.hv6 .v6-news li a b,
+[data-links="1"] .hm.hv6 .v6-proj h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: max(1.5px, .085em);
+  text-underline-offset: .22em;
+  text-decoration-color: var(--ul);
+  text-decoration-skip-ink: none; /* one unbroken line: the tails of g and p cross it instead of chopping it up */
+  transition: none;
+}
+/* the news titles carry the lines now, so the hairlines between rows go: one kind of line per block */
+[data-links="1"] .hm.hv6 .v6-news li a { border-top-color: transparent; }
+
+/* pointed at: full strength, at once */
+@media (hover: hover) {
+  [data-links="1"] .hm.hv6 .v6-out:hover,
+  [data-links="1"] .hm.hv6 .v6-news li a:hover b,
+  [data-links="1"] .hm.hv6 .v6-proj h3 a:hover,
+  [data-links="1"] .hm.hv6 .v6-proj:has(.v6-proj-pic:hover) h3 a { text-decoration-color: currentColor; text-underline-offset: .22em; }
+}
+/* the base page's hover rules set their own offset; keep ours */
+[data-links="1"] .hm.hv6 .v6-news li a:hover b { text-underline-offset: .22em; }
+
+/* pressed (the phone's answer): the line goes full strength and the words step back */
+[data-links="1"] .hm.hv6 .v6-out:active,
+[data-links="1"] .hm.hv6 .v6-news li a:active b,
+[data-links="1"] .hm.hv6 .v6-proj h3 a:active,
+[data-links="1"] .hm.hv6 .v6-proj:has(.v6-proj-pic:active) h3 a { text-decoration-color: currentColor; opacity: .6; }
+[data-links="1"] .hm.hv6 .v6-proj-pic:active { opacity: .85; }
+[data-links="1"] .hm.hv6 .v6-out,
+[data-links="1"] .hm.hv6 .v6-news li a,
+[data-links="1"] .hm.hv6 .v6-proj a { -webkit-tap-highlight-color: transparent; }
+
+/* chips are shapes: on a phone the press steps the fill darker, the same answer a pointer gets */
+[data-links="1"] .hm.hv6 .v6-how li a:active { background: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+
+/* a project name is 24px type: on a phone its tap area reaches 44px without moving anything */
+@media (hover: none), (max-width: 560px) {
+  [data-links="1"] .hm.hv6 .v6-proj h3 a { padding-block: var(--s-3); }
+}
+
+/* keyboard focus: one ring for every underlined link, in the text's colour so it shows on all five backgrounds */
+[data-links="1"] .hm.hv6 .v6-out:focus-visible,
+[data-links="1"] .hm.hv6 .v6-news li a:focus-visible,
+[data-links="1"] .hm.hv6 .v6-proj h3 a:focus-visible { outline: 2px solid currentColor; outline-offset: var(--s-1); border-radius: var(--r-s); }

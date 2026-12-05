@@ -1,0 +1,53 @@
+/* How links are marked on the home page. A mix of two experiments (links-2.css and links-3.css, still switchable
+   with ?l=1, ?l=2 or ?l=3 for comparison; this file stands down when one of them is on).
+
+   Words that are a link end in one small chevron. Right means "goes to a page".
+   In a list of things to open (news), each row carries the mark at its right edge.
+   Buttons and chips have a shape already and carry no mark.
+   The calendar's rows open in place, so their chevron points down. */
+html:not([data-links]) .hm.hv6 {
+  --go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M2 2l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --go-w: .42em; --go-h: .63em; --go-nudge: 2px;
+}
+
+/* the mark: its first character is a no-break space, so it never wraps to a line of its own */
+html:not([data-links]) .hm.hv6 .v6-out::after,
+html:not([data-links]) .hm.hv6 .v6-proj h3 a::after {
+  content: "\00a0"; padding-left: calc(var(--go-w) + var(--go-nudge)); margin-right: calc(-1 * var(--go-nudge));
+  background: currentColor;
+  -webkit-mask: var(--go) no-repeat calc(100% - var(--go-nudge)) 56% / var(--go-w) var(--go-h);
+  mask: var(--go) no-repeat calc(100% - var(--go-nudge)) 56% / var(--go-w) var(--go-h);
+}
+html:not([data-links]) .hm.hv6 .v6-out { gap: 0; }
+/* hover and press: the mark steps right, at once. Press also dims the words, which is what a thumb sees. */
+@media (hover: hover) {
+  html:not([data-links]) .hm.hv6 .v6-out:hover::after,
+  html:not([data-links]) .hm.hv6 .v6-proj h3 a:hover::after { -webkit-mask-position: 100% 56%; mask-position: 100% 56%; }
+}
+html:not([data-links]) .hm.hv6 .v6-out:active::after,
+html:not([data-links]) .hm.hv6 .v6-proj h3 a:active::after { -webkit-mask-position: 100% 56%; mask-position: 100% 56%; }
+html:not([data-links]) .hm.hv6 .v6-out:active,
+html:not([data-links]) .hm.hv6 .v6-proj h3 a:active { opacity: .6; }
+html:not([data-links]) .hm.hv6 .v6-proj-pic:active img { opacity: .85; }
+@media (max-width: 560px), (hover: none) {
+  /* a project's name is a full-height tap target without moving anything */
+  html:not([data-links]) .hm.hv6 .v6-proj h3 a { display: inline-block; padding: var(--s-2) 0; margin: calc(-1 * var(--s-2)) 0; }
+}
+
+/* the calendar's rows open in place: the same drawn shape, turned to point down */
+html:not([data-links]) .hm.hv6 .v6-chev { font-size: 0; }
+html:not([data-links]) .hm.hv6 .v6-chev::before { content: ""; display: block; width: var(--s-2); height: var(--s-3); rotate: 90deg; background: currentColor; -webkit-mask: var(--go) no-repeat center / contain; mask: var(--go) no-repeat center / contain; }
+
+/* news: a ruled list. Each row carries the mark at its right edge, so the marks line up in one column;
+   the date and what it's about share the small line on the left. */
+html:not([data-links]) .hm.hv6 .v6-news li a { position: relative; padding-right: var(--s-6); -webkit-tap-highlight-color: transparent; }
+html:not([data-links]) .hm.hv6 .v6-news li a::after { content: ""; position: absolute; right: var(--go-nudge); top: 50%; translate: 0 -50%; width: var(--s-2); height: var(--s-3); background: currentColor; -webkit-mask: var(--go) no-repeat center / contain; mask: var(--go) no-repeat center / contain; }
+html:not([data-links]) .hm.hv6 .v6-news small { justify-content: flex-start; gap: 0; }
+html:not([data-links]) .hm.hv6 .v6-news small span + span::before { content: "\00a0·\00a0"; }
+@media (hover: hover) { html:not([data-links]) .hm.hv6 .v6-news li a:hover::after { right: 0; } }
+html:not([data-links]) .hm.hv6 .v6-news li a:active::after { right: 0; }
+html:not([data-links]) .hm.hv6 .v6-news li a:active { opacity: .6; }
+
+/* chips: they only gain the press */
+html:not([data-links]) .hm.hv6 .v6-how li a { -webkit-tap-highlight-color: transparent; }
+html:not([data-links]) .hm.hv6 .v6-how li a:active { background: color-mix(in srgb, var(--ink) 16%, var(--card)); scale: .97; }

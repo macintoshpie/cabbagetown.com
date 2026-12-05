@@ -1,0 +1,50 @@
+/* Link indicator experiment 2. On with ?l=2 in the address. Every rule starts with [data-links="2"] .hm.hv6 */
+
+/* One mark: a small round-ended chevron after the last word. It means "this goes to another page".
+   The rule: words that are a link end in the mark. Things that already have a shape (buttons, chips) don't carry it.
+   The mark is drawn once here and painted in the text's own colour, so it holds on every block colour. */
+[data-links="2"] .hm.hv6 {
+  --go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M2 2l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --go-w: .42em; --go-h: .63em; /* always the same size against its words */
+  --go-nudge: 2px;              /* how far it steps on hover and press */
+}
+
+/* The mark. Its first character is a no-break space, so it can never wrap to a line of its own.
+   The box is the mark plus room to step right; the negative margin gives that room back, so the mark at rest ends where the words' edge is. */
+[data-links="2"] .hm.hv6 .v6-out::after,
+[data-links="2"] .hm.hv6 .v6-news li a b::after,
+[data-links="2"] .hm.hv6 .v6-proj h3 a::after {
+  content: "\00a0"; padding-left: calc(var(--go-w) + var(--go-nudge)); margin-right: calc(-1 * var(--go-nudge));
+  background: currentColor;
+  -webkit-mask: var(--go) no-repeat calc(100% - var(--go-nudge)) 56% / var(--go-w) var(--go-h);
+  mask: var(--go) no-repeat calc(100% - var(--go-nudge)) 56% / var(--go-w) var(--go-h);
+}
+[data-links="2"] .hm.hv6 .v6-out { gap: 0; }
+
+/* hover (pointer only): the words underline, as before, and the mark steps right. No fade. */
+@media (hover: hover) {
+  [data-links="2"] .hm.hv6 .v6-out:hover::after,
+  [data-links="2"] .hm.hv6 .v6-news li a:hover b::after,
+  [data-links="2"] .hm.hv6 .v6-proj h3 a:hover::after { -webkit-mask-position: 100% 56%; mask-position: 100% 56%; }
+}
+
+/* press: the same step, and the link dims. This is what a thumb sees. */
+[data-links="2"] .hm.hv6 .v6-out:active::after,
+[data-links="2"] .hm.hv6 .v6-news li a:active b::after,
+[data-links="2"] .hm.hv6 .v6-proj h3 a:active::after { -webkit-mask-position: 100% 56%; mask-position: 100% 56%; }
+[data-links="2"] .hm.hv6 .v6-out:active,
+[data-links="2"] .hm.hv6 .v6-news li a:active,
+[data-links="2"] .hm.hv6 .v6-proj h3 a:active { opacity: .6; }
+[data-links="2"] .hm.hv6 .v6-proj-pic:active img { opacity: .85; }
+
+/* chips carry no mark: the shape says it. They press like the buttons do. */
+[data-links="2"] .hm.hv6 .v6-how li a:active { background: color-mix(in srgb, var(--ink) 16%, var(--card)); scale: .97; }
+
+/* The calendar rows open in place, so their chevron points down: right means "goes to a page", down means "opens here".
+   It is the same drawn shape, turned, so the two read as one family; the row's own glyph is hidden. */
+[data-links="2"] .hm.hv6 .v6-chev { font-size: 0; }
+[data-links="2"] .hm.hv6 .v6-chev::before { content: ""; display: block; width: var(--s-2); height: var(--s-3); rotate: 90deg; background: currentColor; -webkit-mask: var(--go) no-repeat center / contain; mask: var(--go) no-repeat center / contain; }
+/* phones: a project's name is a full-height tap target without moving anything */
+@media (max-width: 560px), (hover: none) {
+  [data-links="2"] .hm.hv6 .v6-proj h3 a { display: inline-block; padding: var(--s-2) 0; margin: calc(-1 * var(--s-2)) 0; }
+}
