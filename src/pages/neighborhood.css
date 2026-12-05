@@ -1,43 +1,63 @@
-/* Neighborhood: every standing page, in three blocks. Builds on the home page's objects and the same scale. */
-.nb { display: flex; flex-direction: column; gap: var(--s-5); }
-.nb h1 { font-family: var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); font-size: var(--t-2xl); line-height: 1.05; margin: var(--s-2) 0 var(--s-1); }
-.nb .nb-note { margin: var(--s-1) 0 0; padding: 0 var(--pad); font-size: var(--t-sm); opacity: .8; }
-.nb ul { list-style: none; margin: 0; }
-.nb h3 { font-size: var(--t-lg); font-weight: 700; line-height: 1.15; }
-.nb p { margin: var(--s-2) 0 0; font-size: var(--t-sm); }
-.nb-cards, .nb-projects { padding: var(--s-6) var(--pad) var(--pad); }
-.nb-list { padding: var(--s-3) var(--pad) var(--pad); } /* each line carries 12px of its own */
+/* Neighborhood: every standing page, in three groups. Built from the home page's blocks (home-blocks.css) on the same scale.
+   Group names sit on the page, inset by --pad so they share the left edge of the words inside the blocks.
+   Beige is places and reading; brick is the projects, exactly as on the home page. */
+.pg-nb { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M2 2l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.hm.hv6.pg-nb .nb-h { font-size: var(--t-xl); padding: 0 var(--pad); margin: var(--s-8) 0 var(--s-3); }
+.hm.hv6.pg-nb section:first-of-type .nb-h { margin-top: var(--s-4); }
+.pg-nb ul { list-style: none; margin: 0; padding: 0; }
 
-.nb-places { --bg: var(--green); }
-.nb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s-4); }
-.nb-cards a { display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: var(--r-m); overflow: hidden; transition: scale .2s var(--spring); }
-.nb-cards a:hover { scale: 1.02; } .nb-cards a:active { scale: .98; }
-.nb-cards img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
-.nb-cards div { padding: var(--s-4); }
-.nb-cards h3 { font-size: var(--t-md); }
-.nb-cards p { margin-top: var(--s-1); color: var(--soft); }
+/* ---------- Places ---------- */
+.hm.hv6.pg-nb .nb-place { --bg: var(--plain); grid-column: span 4; -webkit-tap-highlight-color: transparent; }
+.hm.hv6.pg-nb .nb-place:nth-child(-n+2) { grid-column: span 6; }
+.pg-nb .nb-pic { aspect-ratio: 3 / 2; overflow: hidden; background: rgba(42,31,26,.12); flex: none; }
+.pg-nb .nb-place:nth-child(-n+2) .nb-pic { aspect-ratio: 2 / 1; }
+.pg-nb .nb-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pg-nb .nb-words { padding: var(--pad); }
+.hm.hv6.pg-nb .nb-place h3 { font-size: var(--t-lg); }
+.hm.hv6.pg-nb .nb-place:nth-child(-n+2) h3 { font-size: var(--t-xl); }
+.pg-nb .nb-place p { margin: var(--s-2) 0 0; font-size: var(--t-sm); max-width: 56ch; }
+/* the name is the link; it covers the whole block */
+.pg-nb .nb-go::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+.pg-nb .nb-go::after { content: "\00a0"; padding-left: calc(.42em + 2px); margin-right: -2px; background: currentColor;
+  -webkit-mask: var(--chev) no-repeat calc(100% - 2px) 56% / .42em .63em; mask: var(--chev) no-repeat calc(100% - 2px) 56% / .42em .63em; }
+@media (hover: hover) {
+  .hm.hv6.pg-nb .nb-place:hover { background: color-mix(in srgb, var(--ink) 7%, var(--plain)); }
+  .pg-nb .nb-place:hover .nb-go::after { -webkit-mask-position: 100% 56%; mask-position: 100% 56%; }
+}
+.hm.hv6.pg-nb .nb-place:active { background: color-mix(in srgb, var(--ink) 12%, var(--plain)); }
+.pg-nb .nb-place:active .nb-pic img { opacity: .85; }
+.hm.hv6.pg-nb .nb-go:focus-visible { outline: 0; }
+.hm.hv6.pg-nb .nb-go:focus-visible::before { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.nb-built { --bg: var(--brick); }
-.nb-projects { display: grid; gap: var(--s-6); }
-.nb-projects li { display: grid; grid-template-columns: 240px 1fr; gap: var(--s-6); align-items: center; }
-.nb-projects img { width: 240px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-m); display: block; }
-.nb-projects p { max-width: 56ch; }
+/* ---------- In the works: the home page's project blocks, with their two actions ---------- */
+.hm.hv6.pg-nb .v6-proj .v6-acts { padding-top: var(--s-4); }
 
-.nb-know { --bg: var(--plain); }
-.nb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-8); }
-.nb-list a { display: block; padding: var(--s-3) 0; border-top: 2px solid var(--card); height: 100%; }
-.nb-list li:nth-child(-n+2) a { border-top: 0; }
-.nb-list b { display: block; font-weight: 600; }
-.nb-list span { display: block; font-size: var(--t-sm); color: var(--soft); }
-.nb-list a:hover b { text-decoration: underline; }
+/* ---------- Good to know: a ruled list, the mark at each row's right edge ---------- */
+.hm.hv6.pg-nb .nb-know { --bg: var(--plain); padding: var(--s-2) var(--pad); }
+.pg-nb .nb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-8); }
+.pg-nb .nb-list a { position: relative; display: block; height: 100%; padding: var(--s-3) var(--s-6) var(--s-3) 0; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); -webkit-tap-highlight-color: transparent; }
+.pg-nb .nb-list li:nth-child(-n+2) a { border-top-color: transparent; }
+.pg-nb .nb-list a::after { content: ""; position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: var(--s-2); height: var(--s-3); background: currentColor; -webkit-mask: var(--chev) no-repeat center / contain; mask: var(--chev) no-repeat center / contain; }
+.pg-nb .nb-list b { display: block; font-family: var(--head); letter-spacing: var(--head-track); font-size: var(--t-md); font-weight: 600; line-height: 1.25; }
+.pg-nb .nb-list span { display: block; margin-top: var(--s-1); font-size: var(--t-sm); color: var(--soft); }
+@media (hover: hover) {
+  .pg-nb .nb-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .pg-nb .nb-list a:hover::after { right: 0; }
+}
+.pg-nb .nb-list a:active { opacity: .6; } .pg-nb .nb-list a:active::after { right: 0; }
 
+@media (max-width: 860px) {
+  .hm.hv6.pg-nb .nb-place, .hm.hv6.pg-nb .nb-place:nth-child(-n+2) { grid-column: 1 / -1; }
+}
+/* narrow: a place is a row, its photo at the left edge, so all five fit in a screen and a half */
 @media (max-width: 700px) {
-  .nb-cards { grid-template-columns: 1fr; gap: var(--s-3); }
-  .nb-cards a { flex-direction: row; align-items: stretch; }
-  .nb-cards img { width: 104px; aspect-ratio: auto; flex: none; }
-  .nb-cards div { padding: var(--s-3) var(--s-4); }
-  .nb-projects li { grid-template-columns: 1fr; gap: var(--s-4); }
-  .nb-projects img { width: 100%; }
-  .nb-list { grid-template-columns: 1fr; }
-  .nb-list li:nth-child(2) a { border-top: 2px solid var(--card); }
+  .hm.hv6.pg-nb .nb-places { gap: var(--s-2); }
+  .hm.hv6.pg-nb .nb-place { flex-direction: row; align-items: stretch; }
+  .pg-nb .nb-pic, .pg-nb .nb-place:nth-child(-n+2) .nb-pic { width: 112px; aspect-ratio: auto; position: relative; }
+  .pg-nb .nb-pic img { position: absolute; inset: 0; }
+  .pg-nb .nb-words { padding: var(--s-3) var(--s-4); min-height: 96px; align-self: center; }
+  .hm.hv6.pg-nb .nb-place h3, .hm.hv6.pg-nb .nb-place:nth-child(-n+2) h3 { font-size: var(--t-md); }
+  .pg-nb .nb-place p { margin-top: var(--s-1); }
+  .pg-nb .nb-list { grid-template-columns: 1fr; }
+  .pg-nb .nb-list li:nth-child(2) a { border-top-color: color-mix(in srgb, var(--ink) 22%, transparent); }
 }

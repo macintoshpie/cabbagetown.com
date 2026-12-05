@@ -1,7 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
-import { EventRow, LinkButtons, MeetingCard, PostRow, Section } from '../components/bits'
-import { nextMeeting, organizations, programHref, past, postsFor, programs, upcoming } from '../content'
+import { fmtDate, nextMeeting, organizations, programHref, past, postsFor, programs, upcoming, venue } from '../content'
+import { MeetingRow } from './Meetings'
+import { PostList } from './News'
 import NotFound from './NotFound'
+import './home.css'
+import './home-blocks.css'
+import './links.css'
+import './sections.css'
+
+const ORDER: Record<string, number> = { donate: 0, tickets: 1, rsvp: 2, volunteer: 3, apply: 4, join: 5, form: 6, 'video-call': 7, document: 8, buy: 9, newsletter: 10, website: 11 }
 
 export default function OrganizationPage() {
   const { slug } = useParams()
@@ -13,59 +20,78 @@ export default function OrganizationPage() {
   const pastMeetings = past({ organization: o.slug, kind: 'meeting' }).slice(0, 6)
   const myPrograms = programs.filter(p => p.organization === o.slug)
   const recentPosts = postsFor({ organization: o.slug }).filter(p => p.kind !== 'issue').slice(0, 8)
-  return (
-    <article>
-      <div className="kicker">{parent ? <>Committee of <Link to={`/organizations/${parent.slug}`}>{parent.shortName}</Link></> : o.kind}</div>
-      <h1>{o.name}</h1>
-      <p className="lede">{o.blurb}</p>
-      <LinkButtons links={o.links} />
+  const links = o.links.slice().sort((a, b) => (a.primary ? -1 : 0) - (b.primary ? -1 : 0) || (ORDER[a.kind] ?? 99) - (ORDER[b.kind] ?? 99))
+  const next = nextMeeting(o.slug), usual = venue(o.defaultPlace)
 
-      {o.meetingCadence && (
-        <Section title="Meetings">
-          <div className="card-grid two">
-            <MeetingCard orgSlug={o.slug} e={nextMeeting(o.slug)} />
+  // the blocks after the first row pair up; an odd one out takes the full width
+  const rest: ((w: string) => React.ReactNode)[] = []
+  if (children.length > 0) rest.push(w => (
+    <section key="committees" className={`v6-b sc-plain sc-listblock ${w}`}>
+      <div className="v6-head"><h2>Committees</h2></div>
+      <ul className="sc-list">{children.map(c => <li key={c.slug}><Link to={`/organizations/${c.slug}`}>{c.meetingCadence && <small>{c.meetingCadence}</small>}<b>{c.name}</b></Link></li>)}</ul>
+    </section>
+  ))
+  if (myPrograms.length > 0) rest.push(w => (
+    <section key="programs" className={`v6-b sc-plain sc-listblock ${w}`}>
+      <div className="v6-head"><h2>Events and projects</h2></div>
+      <ul className="sc-list">{myPrograms.map(p => <li key={p.slug}>{programHref(p) ? <Link to={programHref(p)}><b>{p.name}</b></Link> : <span className="sc-list-plain"><b>{p.name}</b></span>}</li>)}</ul>
+    </section>
+  ))
+  if (up.length > 0) rest.push(w => (
+    <section key="up" className={`v6-b sc-green sc-cal ${w}`}>
+      <div className="v6-head"><h2>Coming up</h2></div>
+      <ul className="sc-meets">{up.map(e => <MeetingRow key={e.slug} e={e} join={false} />)}</ul>
+    </section>
+  ))
+  if (recentPosts.length > 0) rest.push(w => (
+    <section key="posts" className={`v6-b sc-plain sc-listblock ${w}`}>
+      <div className="v6-head"><h2>Recent posts</h2>{o.slug === 'cnia' && <Link className="v6-out" to="/agendas">All agendas</Link>}</div>
+      <PostList list={recentPosts} year subject={false} />
+    </section>
+  ))
+
+  return (
+    <div className="hm hv6 pg-sec">
+      <div className="sc-kicker">{parent ? <>Committee of <Link to={`/organizations/${parent.slug}`}>{parent.shortName}</Link></> : o.kind}</div>
+      <h1 className="sc-title">{o.name}</h1>
+      <p className="sc-lede">{o.blurb}</p>
+      {links.length > 0 && (
+        <div className="v6-acts sc-toplinks">
+          {links.map(l => l.url.startsWith('/')
+            ? <Link key={l.url + l.label} className="v6-btn" to={l.url} title={l.note}>{l.label}</Link>
+            : <a key={l.url + l.label} className={`v6-btn ${l.kind === 'donate' || l.primary ? 'v6-ink' : ''}`} href={l.url} target="_blank" rel="noreferrer" title={l.note}>{l.label}</a>)}
+        </div>
+      )}
+
+      <div className="v6-stage">
+        {o.meetingCadence && (
+          <section className={`v6-b sc-green sc-cal ${o.roles.length > 0 ? 'sc-w7' : 'sc-w12'}`}>
+            <div className="v6-head"><h2>Meetings</h2>{o.slug === 'cnia' && <Link className="v6-out" to="/agendas">Agenda</Link>}</div>
+            {next
+              ? <ul className="sc-meets"><MeetingRow e={next} next /></ul>
+              : <p className="v6-none">Not yet on the calendar. Usually {o.meetingCadence}{usual ? `, ${usual.name}` : ''}.</p>}
             {pastMeetings.length > 0 && (
-              <div className="card">
-                <div className="card-kicker">Recent meetings</div>
-                <ul className="plain-list small">{pastMeetings.map(e => <li key={e.slug}><Link to={`/events/${e.slug}`}>{e.title}</Link> <span className="muted">{e.start.slice(0, 10)}</span></li>)}</ul>
+              <div className="sc-pastmeet">
+                <h3 className="v6-label">Recent meetings</h3>
+                <ul className="sc-list">{pastMeetings.map(e => (
+                  <li key={e.slug}><Link to={`/events/${e.slug}`}><small>{fmtDate(e.start, { month: 'short', day: 'numeric', year: 'numeric' })}</small><b>{e.title}</b></Link></li>
+                ))}</ul>
               </div>
             )}
-          </div>
-        </Section>
-      )}
+          </section>
+        )}
 
-      {o.roles.length > 0 && (
-        <Section title="Officers and chairs">
-          <table className="roles">
-            <tbody>
-              {o.roles.map(r => <tr key={r.role + r.person}><th>{r.role}</th><td>{r.person}</td><td>{r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}</td></tr>)}
-            </tbody>
-          </table>
-        </Section>
-      )}
+        {o.roles.length > 0 && (
+          <section className={`v6-b sc-plain ${o.meetingCadence ? 'sc-w5' : 'sc-w12'}`}>
+            <div className="v6-head"><h2>Officers and chairs</h2></div>
+            <ul className="sc-roles">
+              {o.roles.map(r => <li key={r.role + r.person}><small>{r.role}</small><b>{r.person}</b>{r.email && <a href={`mailto:${r.email}`}>{r.email}</a>}</li>)}
+            </ul>
+          </section>
+        )}
 
-      {children.length > 0 && (
-        <Section title="Committees">
-          <ul className="plain-list">{children.map(c => <li key={c.slug}><Link to={`/organizations/${c.slug}`}>{c.name}</Link> <span className="muted">· {c.meetingCadence}</span></li>)}</ul>
-        </Section>
-      )}
-
-      {myPrograms.length > 0 && (
-        <Section title="Events and projects">
-          <ul className="plain-list">{myPrograms.map(p => <li key={p.slug}>{programHref(p) ? <Link to={programHref(p)}>{p.name}</Link> : p.name}</li>)}</ul>
-        </Section>
-      )}
-
-      {up.length > 0 && (
-        <Section title="Coming up"><ul className="event-list">{up.map(e => <EventRow key={e.slug} e={e} />)}</ul></Section>
-      )}
-
-      {recentPosts.length > 0 && (
-        <Section title="Recent posts" action={o.slug === 'cnia' ? <Link to="/agendas">All agendas →</Link> : undefined}>
-          <ul className="post-list">{recentPosts.map(p => <PostRow key={p.slug} p={p} />)}</ul>
-        </Section>
-      )}
-
-    </article>
+        {rest.map((block, k) => block(rest.length % 2 && k === rest.length - 1 ? 'sc-w12' : 'sc-w6'))}
+      </div>
+    </div>
   )
 }

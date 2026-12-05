@@ -1,7 +1,39 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { EventRow } from '../components/bits'
-import { events, festivals, fmtDate, fmtMonth, home, lastHeld, now, upcoming } from '../content'
+import { Event, events, festivals, fmtDate, fmtMonth, fmtTime, home, lastHeld, now, org, upcoming, venue } from '../content'
+import './home.css'
+import './home-blocks.css'
+import './links.css'
+import './events.css'
+
+const FILTERS = [['org', 'Neighborhood'], ['meeting', 'Meetings'], ['all', 'Everything incl. trivia & clubs']] as const
+const ymd = (iso: string) => fmtDate(iso, { year: 'numeric', month: '2-digit', day: '2-digit' })
+// the old site's placeholder pictures have no file name: those events have no poster
+const poster = (e: Event) => (e.kind !== 'meeting' && e.image && !/\/\?format=/.test(e.image) ? e.image.replace('1000w', '500w') : '')
+
+// One event: the date as type, what and when, where and who. The whole row opens the event's page.
+function Row({ e, today }: { e: Event; today: boolean }) {
+  const place = venue(e.place)?.name ?? e.placeText
+  const host = org(e.organization)?.shortName
+  const lastDay = ymd(e.end) !== ymd(e.start) && e.allDay ? fmtDate(e.end, { weekday: 'long' }) : ''
+  const img = poster(e)
+  return (
+    <li className={today ? 'is-today' : ''}>
+      <Link className="ev-row" to={`/events/${e.slug}`}>
+        <span className="v6-num"><small>{fmtDate(e.start, { month: 'short' })}</small><b>{fmtDate(e.start, { day: 'numeric' })}</b></span>
+        <span className="ev-words">
+          <span className="ev-t">{e.title}</span>
+          <span className="ev-m">
+            <span>{today ? <b>Today</b> : fmtDate(e.start, { weekday: 'long' })}{lastDay && ` to ${lastDay}`} · {e.allDay ? 'All day' : fmtTime(e.start)}</span>
+            {(place || host) && <span>{[place, host].filter(Boolean).join(' · ')}</span>}
+          </span>
+        </span>
+        {img && <img className="ev-thumb" src={img} alt="" loading="lazy" />}
+        <span className="ev-go" aria-hidden />
+      </Link>
+    </li>
+  )
+}
 
 export default function WhatsOn() {
   const [filter, setFilter] = useState<'all' | 'org' | 'meeting'>('org')
@@ -20,45 +52,56 @@ export default function WhatsOn() {
   }
   if (filter === 'org') list = list.filter(e => e.source === 'org')
   if (filter === 'meeting') list = list.filter(e => e.kind === 'meeting')
-  const byDay = new Map<string, typeof list>()
-  for (const e of list) { const k = e.start.slice(0, 10); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k)!.push(e) }
+  const todayYmd = ymd(base.toISOString())
   return (
-    <>
-      <h1>Events</h1>
-      {home.calendars && home.calendars.length > 0 && (
-        <p className="muted">Subscribe in your own calendar: {home.calendars.map((c, i) => <span key={c.url}>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noreferrer">{c.label}</a></span>)}</p>
-      )}
-      <div className="toolbar">
-        <div className="month-nav">
-          <button onClick={() => setMonthOffset(m => (m ?? 0) - 1)} aria-label="Previous month">‹</button>
-          <strong>{heading}</strong>
-          <button onClick={() => setMonthOffset(m => (m ?? 0) + 1)} aria-label="Next month">›</button>
-          {monthOffset !== null && <button className="linkish" onClick={() => setMonthOffset(null)}>upcoming</button>}
-        </div>
-        <div className="chips">
-          {([['org', 'Neighborhood'], ['meeting', 'Meetings'], ['all', 'Everything incl. trivia & clubs']] as const).map(([k, l]) =>
-            <button key={k} className={filter === k ? 'active' : ''} onClick={() => setFilter(k)}>{l}</button>)}
+    <div className="hm hv6 pg-events">
+      <div className="ev-stage">
+        <section className="v6-b ev-cal">
+          <header className="ev-head">
+            <h1>Events</h1>
+            <div className="ev-chips">
+              {FILTERS.map(([k, l]) => <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>)}
+            </div>
+          </header>
+          <div className="ev-nav">
+            <h2>{heading}</h2>
+            {monthOffset !== null && <button className="ev-reset" onClick={() => setMonthOffset(null)}>Upcoming</button>}
+            <div className="ev-arrows">
+              <button onClick={() => setMonthOffset(m => (m ?? 0) - 1)} aria-label="Previous month">←</button>
+              <button onClick={() => setMonthOffset(m => (m ?? 0) + 1)} aria-label="Next month">→</button>
+            </div>
+          </div>
+          {list.length === 0 && <p className="ev-none">Nothing listed.</p>}
+          {list.length > 0 && <ul className="ev-list">{list.map(e => <Row key={e.slug} e={e} today={ymd(e.start) === todayYmd} />)}</ul>}
+        </section>
+
+        <div className="ev-side">
+          {home.calendars && home.calendars.length > 0 && (
+            <section className="v6-b ev-sub">
+              <h2>Subscribe in your own calendar</h2>
+              <div className="v6-acts">
+                {home.calendars.map(c => <a key={c.url} className="v6-btn" href={c.url} target="_blank" rel="noreferrer">{c.label}</a>)}
+              </div>
+            </section>
+          )}
+          <section className="v6-b ev-yearly">
+            <h2>Every year</h2>
+            <ul>
+              {festivals.map(p => {
+                const next = upcoming({ program: p.slug })[0]; const last = lastHeld(p.slug)
+                return (
+                  <li key={p.slug}>
+                    <Link to={`/programs/${p.slug}`}>
+                      <b>{p.name}</b>
+                      <small>{next ? `Next: ${fmtDate(next.start, { month: 'long', day: 'numeric' })}` : <>{p.usually && <span>{p.usually}</span>}{last && <span>last held {fmtMonth(last.start.slice(0, 10))}</span>}</>}</small>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
         </div>
       </div>
-      {byDay.size === 0 && <p className="muted">Nothing listed.</p>}
-      {[...byDay.entries()].map(([day, evs]) => (
-        <div className="cal-day" key={day}>
-          <h3 className="day-head">{fmtDate(day + 'T12:00:00', { weekday: 'long', month: 'long', day: 'numeric' })}</h3>
-          <ul className="event-list">{evs.map(e => <EventRow key={e.slug} e={e} showDate={false} />)}</ul>
-        </div>
-      ))}
-      <h2 className="sub">Every year</h2>
-      <ul className="yearly">
-        {festivals.map(p => {
-          const next = upcoming({ program: p.slug })[0]; const last = lastHeld(p.slug)
-          return (
-            <li key={p.slug}>
-              <Link to={`/programs/${p.slug}`}>{p.name}</Link>
-              <span className="muted">{next ? `Next: ${fmtDate(next.start, { month: 'long', day: 'numeric' })}` : [p.usually, last && `last held ${fmtMonth(last.start.slice(0, 10))}`].filter(Boolean).join(' · ')}</span>
-            </li>
-          )
-        })}
-      </ul>
-    </>
+    </div>
   )
 }

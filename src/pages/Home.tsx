@@ -46,14 +46,15 @@ const poster = (e: Event) => e.image && !/\/\?format=/.test(e.image) ? e.image.r
 
 // What an open calendar item adds to its row: only what the row could not say.
 function EventDetail({ e }: { e: Event }) {
-  // the card has room for four lines: the description gets whatever the place doesn't use
+  // the card holds a set number of lines (--lines): the description gets whatever the title, the time and the place don't use
   const facts = useRef<HTMLDivElement>(null)
-  const [placeLines, setPlaceLines] = useState(1)
+  const [descLines, setDescLines] = useState(2)
   useEffect(() => {
-    const el = facts.current
-    if (!el || typeof ResizeObserver === 'undefined') return
-    const measure = () => setPlaceLines(el.offsetHeight > parseFloat(getComputedStyle(el).lineHeight) * 1.5 ? 2 : 1)
-    const ro = new ResizeObserver(measure); ro.observe(el); measure()
+    const el = facts.current, ev = el?.closest('.v6-ev'), title = ev?.querySelector<HTMLElement>('.v6-t'), time = ev?.querySelector<HTMLElement>('.v6-m')
+    if (!el || !title || !time || typeof ResizeObserver === 'undefined') return
+    const lines = (x: HTMLElement) => Math.max(1, Math.round(x.offsetHeight / parseFloat(getComputedStyle(x).lineHeight)))
+    const measure = () => setDescLines(Math.max(0, (Number(getComputedStyle(el).getPropertyValue('--lines')) || 5) - lines(title) - (lines(time) - 1) - lines(el)))
+    const ro = new ResizeObserver(measure); ro.observe(el); ro.observe(title); ro.observe(time); measure()
     return () => ro.disconnect()
   }, [])
   // Only the first sentence: the rest of the old site's text is on the event page.
@@ -67,7 +68,7 @@ function EventDetail({ e }: { e: Event }) {
       <div className="v6-detail-main">
         <div>
           <div className="v6-facts" ref={facts}>{where(e)}{host && ` · ${host.shortName}`}</div>
-          {extra && <p className="v6-desc" style={{ WebkitLineClamp: 4 - placeLines }}>{extra}</p>}
+          {extra && descLines > 0 && <p className="v6-desc" style={{ WebkitLineClamp: descLines }}>{extra}</p>}
         </div>
         {img && <Zoom className="v6-thumb" src={img} label={`${e.title} poster`} />}
       </div>

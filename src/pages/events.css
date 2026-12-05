@@ -1,0 +1,146 @@
+/* The events calendar (WhatsOn.tsx) and a single event (EventPage.tsx), in the home page's language.
+   Both pages sit in <div class="hm hv6 pg-events">, so the home page's v6-* parts (blocks, date numerals, buttons, chevron links) work as they are.
+   Everything here is scoped under .pg-events; this page's own parts are named ev-*.
+   Green is what's on (deep green for today), beige is reading and lists, near-black holds the poster. */
+
+.main:has(.pg-events) { padding-bottom: 0; }
+.pg-events { --num: 56px; --rule: color-mix(in srgb, var(--ink) 22%, transparent); }
+.pg-events h1, .pg-events h2 { font-family: var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); font-weight: 700; margin: 0; }
+.pg-events h1 { font-size: var(--t-2xl); line-height: 1.1; }
+.pg-events p { margin: 0; }
+.pg-events button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pg-events a { -webkit-tap-highlight-color: transparent; }
+.pg-events .ev-soft { color: var(--soft); }
+
+/* ---------- the calendar page: the calendar, and beside it the subscription and the yearly events ---------- */
+.pg-events .ev-stage { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); align-items: start; }
+.pg-events .ev-cal { grid-column: span 8; --bg: var(--green); }
+.pg-events .ev-side { grid-column: span 4; display: grid; gap: var(--s-4); min-width: 0; }
+
+/* title and filters, then what is listed and the way to other months */
+.pg-events .ev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3) var(--s-4); padding: var(--pad) var(--pad) 0; }
+.pg-events .ev-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pg-events .ev-chips button, .pg-events .ev-reset { min-height: 38px; padding: 0 var(--s-3); border-radius: var(--r-m); background: rgba(255,255,255,.5); font-size: var(--t-sm); font-weight: 600; }
+.pg-events .ev-chips button:hover, .pg-events .ev-reset:hover { background: #fff; }
+.pg-events .ev-chips button:active, .pg-events .ev-reset:active, .pg-events .ev-arrows button:active { scale: .96; }
+.pg-events .ev-chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.pg-events .ev-nav { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-5) var(--pad) 0; }
+.pg-events .ev-nav h2 { font-size: var(--t-lg); line-height: 1.2; }
+.pg-events .ev-arrows { display: flex; gap: var(--s-2); margin-left: auto; }
+.pg-events .ev-arrows button { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.5); font-size: var(--t-md); }
+.pg-events .ev-arrows button:hover { background: #fff; }
+.pg-events .ev-none { padding: var(--s-4) var(--pad) var(--pad); }
+
+/* rows carry 8px of their own, so the numerals share the heading's left edge */
+.pg-events .ev-list { list-style: none; margin: 0; padding: var(--s-2) var(--s-3) var(--s-3); display: grid; gap: var(--s-1); }
+.pg-events .ev-row { display: grid; grid-template-columns: var(--num) minmax(0, 1fr) auto auto; gap: var(--s-4); align-items: center; min-height: 72px; padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--r-l); }
+@media (hover: hover) { .pg-events .ev-row:hover { background: rgba(255,255,255,.45); } }
+.pg-events .ev-row:active { background: rgba(255,255,255,.7); }
+.pg-events .ev-words { display: block; min-width: 0; }
+.pg-events .ev-t { display: block; font-family: var(--head); letter-spacing: var(--head-track); font-size: var(--t-lg); font-weight: 600; line-height: 1.2; }
+.pg-events .ev-m { display: block; margin-top: 2px; font-size: var(--t-sm); color: var(--soft); }
+.pg-events .ev-m span + span::before { content: " · "; }
+.pg-events .ev-m b { font-weight: 700; }
+.pg-events .ev-thumb { display: block; width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-m); background: rgba(42,31,26,.12); }
+/* the row opens a page: the chevron at its right edge, stepping right on hover and press */
+.pg-events .ev-go { grid-column: 4; width: var(--s-2); height: var(--s-3); background: currentColor; opacity: .6; -webkit-mask: var(--go) no-repeat center / contain; mask: var(--go) no-repeat center / contain; }
+@media (hover: hover) { .pg-events .ev-row:hover .ev-go { translate: 2px 0; opacity: 1; } }
+.pg-events .ev-row:active .ev-go { translate: 2px 0; opacity: 1; }
+/* today keeps the dark fill */
+.pg-events .is-today .ev-row { background: var(--green-deep); color: #f2fbee; }
+.pg-events .is-today .ev-m { color: inherit; } .pg-events .is-today .ev-m b { color: var(--yellow); }
+@media (hover: hover) { .pg-events .is-today .ev-row:hover { background: color-mix(in srgb, var(--green-deep) 90%, #fff); } }
+.pg-events .is-today .ev-row:active { background: color-mix(in srgb, var(--green-deep) 82%, #fff); }
+.pg-events .is-today .ev-row:focus-visible { outline-offset: 1px; }
+
+/* subscribe: part of the calendar, so green */
+.pg-events .ev-sub { --bg: var(--green); --btn: rgba(255,255,255,.5); --btn-on: #fff; padding: var(--pad); gap: var(--s-4); }
+.pg-events .ev-sub h2, .pg-events .ev-yearly h2 { font-size: var(--t-lg); line-height: 1.2; }
+
+/* every year: a ruled list, each row with the chevron at its right edge */
+.pg-events .ev-yearly { --bg: var(--plain); padding: var(--pad) var(--pad) var(--s-2); }
+.pg-events .ev-yearly ul { list-style: none; margin: var(--s-4) 0 0; padding: 0; }
+.pg-events .ev-yearly li a { display: block; position: relative; padding: var(--s-3) var(--s-6) var(--s-3) 0; border-top: 1px solid var(--rule); }
+.pg-events .ev-yearly b { display: block; font-family: var(--head); letter-spacing: var(--head-track); font-size: var(--t-md); font-weight: 600; line-height: 1.25; }
+.pg-events .ev-yearly small { display: block; margin-top: var(--s-1); font-size: var(--t-sm); color: var(--soft); }
+.pg-events .ev-yearly small span { display: block; }
+.pg-events .ev-yearly li a::after { content: ""; position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: var(--s-2); height: var(--s-3); background: currentColor; -webkit-mask: var(--go) no-repeat center / contain; mask: var(--go) no-repeat center / contain; }
+@media (hover: hover) { .pg-events .ev-yearly li a:hover::after { right: 0; } .pg-events .ev-yearly li a:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+.pg-events .ev-yearly li a:active::after { right: 0; }
+.pg-events .ev-yearly li a:active { opacity: .6; }
+
+/* ---------- one event: the facts, the poster beside them, the description under them ---------- */
+.pg-events.ev-page { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); align-items: start; }
+.pg-events.ev-page > * { grid-column: 1 / -1; min-width: 0; }
+.pg-events .ev-facts { --bg: var(--green); --btn: rgba(255,255,255,.5); --btn-on: #fff; padding: var(--pad); }
+.pg-events .ev-facts.is-today { --bg: var(--green-deep); color: #f2fbee; --btn: rgba(255,255,255,.14); --btn-on: rgba(255,255,255,.24); }
+.pg-events .ev-facts.is-today .ev-soft { color: inherit; opacity: .8; }
+.pg-events .ev-facts.is-today .ev-when b { color: var(--yellow); }
+.pg-events .ev-facts.is-today a:focus-visible { outline-color: #fff; }
+.pg-events .ev-top { display: grid; grid-template-columns: var(--num) minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.pg-events .ev-top .v6-num b { font-size: var(--t-2xl); }
+/* the title's first line sits level with the day number, under the small month */
+.pg-events .ev-top h1 { padding-top: calc(var(--t-xs) + 2px - .08em); }
+/* the facts line up under the title: numeral column + gap */
+.pg-events .ev-lines { display: grid; gap: var(--s-2); margin: var(--s-4) 0 0 calc(var(--num) + var(--s-4)); line-height: 1.4; }
+.pg-events .ev-when { font-weight: 600; }
+.pg-events .ev-who > * { margin-right: var(--s-4); }
+/* links inside a line of facts: the same words-and-chevron, at the line's own size */
+.pg-events .ev-lines .v6-out, .pg-events .ev-source .v6-out { display: inline; min-height: 0; font-size: inherit; white-space: normal; }
+.pg-events .ev-acts { margin: var(--s-5) 0 0 calc(var(--num) + var(--s-4)); }
+.pg-events .ev-acts .v6-btn + .v6-out { margin-left: var(--s-2); }
+
+.pg-events .ev-poster { display: block; width: 100%; border-radius: var(--r); background: var(--ink); }
+.pg-events .ev-poster img { height: auto; }
+.pg-events .ev-desc { --bg: var(--plain); padding: var(--pad); }
+.pg-events .ev-prose { font-size: var(--t-md); line-height: 1.6; }
+.pg-events .ev-prose > :first-child { margin-top: 0; } .pg-events .ev-prose > :last-child { margin-bottom: 0; }
+.pg-events .ev-prose p, .pg-events .ev-prose ul, .pg-events .ev-prose ol { margin: 0 0 var(--s-4); }
+.pg-events .ev-prose h1, .pg-events .ev-prose h2, .pg-events .ev-prose h3 { font-size: var(--t-lg); line-height: 1.25; margin: var(--s-6) 0 var(--s-2); }
+.pg-events .ev-prose img { border-radius: var(--r-m); width: auto; max-width: min(100%, 480px); max-height: 480px; }
+.site .hm.pg-events .ev-prose a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.site .hm.pg-events .ev-prose a:not(.btn):hover { text-decoration-thickness: 2px; }
+.pg-events .ev-source { padding: 0 var(--pad); font-size: var(--t-sm); color: var(--soft); }
+.pg-events .ev-source .v6-out { color: var(--ink); }
+
+@media (min-width: 861px) {
+  /* with a poster: facts and description share the left eight columns, the poster stands beside both */
+  .pg-events.has-poster { grid-template-rows: auto 1fr; }
+  .pg-events.has-poster .ev-facts, .pg-events.has-poster .ev-desc, .pg-events.has-poster .ev-source { grid-column: 1 / span 8; }
+  .pg-events.has-poster .ev-poster { grid-column: 9 / -1; grid-row: 1 / span 2; }
+  .pg-events.has-poster .ev-desc { align-self: stretch; }
+  .pg-events.has-poster:not(.has-desc) { grid-template-rows: auto; }
+  .pg-events.has-poster:not(.has-desc) .ev-poster { grid-row: 1; }
+  .pg-events.has-poster:not(.has-desc) .ev-facts { align-self: stretch; }
+  .pg-events.has-poster:not(.has-desc) .ev-acts { margin-top: auto; padding-top: var(--s-5); }
+  /* no poster: facts and description side by side */
+  .pg-events.has-desc:not(.has-poster) .ev-facts { grid-column: 1 / span 6; }
+  .pg-events.has-desc:not(.has-poster) .ev-desc { grid-column: 7 / -1; }
+}
+
+@media (max-width: 860px) {
+  .pg-events { --num: 48px; }
+  .pg-events .ev-stage > * { grid-column: 1 / -1; }
+  .pg-events .ev-list { padding: var(--s-2); }
+  .pg-events .ev-row { gap: var(--s-3); min-height: 64px; padding-right: var(--s-3); }
+  .pg-events .ev-t { font-size: var(--t-md); }
+  .pg-events .ev-m span { display: block; } .pg-events .ev-m span + span::before { content: none; }
+  .pg-events .ev-thumb { width: 48px; height: 48px; }
+  /* one event: the facts start at the block's edge, under the numeral */
+  .pg-events .ev-top { gap: var(--s-3); }
+  .pg-events .ev-lines, .pg-events .ev-acts { margin-left: 0; }
+  .pg-events .ev-addr { display: block; }
+}
+@media (max-width: 560px), (hover: none) {
+  .pg-events .ev-chips button, .pg-events .ev-reset { min-height: 44px; padding: 0 var(--s-4); }
+  .pg-events .ev-arrows button { width: 44px; height: 44px; }
+  /* the month and its arrows keep one line; the way back to Upcoming goes under them */
+  .pg-events .ev-nav { flex-wrap: wrap; } .pg-events .ev-nav h2 { white-space: nowrap; } .pg-events .ev-reset { order: 3; }
+  .pg-events .ev-sub .v6-btn { flex: 1 1 auto; justify-content: center; }
+  /* a link in a line of facts is a full-height tap target without moving anything */
+  .pg-events .ev-lines { gap: var(--s-3); }
+  .pg-events .ev-lines .v6-out, .pg-events .ev-source .v6-out { padding: var(--s-3) 0; margin: calc(-1 * var(--s-3)) 0; }
+  .pg-events .ev-acts .v6-btn { flex: 1 1 auto; justify-content: center; }
+  .pg-events .ev-acts .v6-btn.v6-primary { flex-basis: 100%; }
+  .pg-events .ev-acts .v6-btn + .v6-out { flex-basis: 100%; margin-left: 0; }
+}
