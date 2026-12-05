@@ -1,12 +1,12 @@
 /* Home page: flat-colour objects. Every size, gap and corner comes from the scale in theme.css. */
 .hm { color: var(--ink); font-family: var(--text); line-height: 1.45; }
-.main:has(.hm) { max-width: 1160px; padding-top: var(--s-3); padding-bottom: 0; } /* header to first block = the gap between blocks */
+.main:has(.hm) { max-width: 1080px; padding-top: var(--s-3); padding-bottom: 0; } /* header to first block = the gap between blocks */
 @media (max-width: 640px) { .main:has(.hm) { padding-top: var(--s-4); } }
 .hm a { color: inherit; } .hm a:hover { text-decoration: none; }
 .hm h2, .hm h3, .hm-t, .hm-day b, .hm-paper-title { font-family: var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); margin: 0; }
 .hm a:focus-visible, .hm button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.hm-stage { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-5); align-items: start; }
+.hm-stage { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); align-items: start; }
 
 /* every object: a rounded block in its own colour, title inside at the top, the way out as its bottom edge */
 .hm-obj { border-radius: var(--r); background: var(--bg); position: relative; display: flex; flex-direction: column; min-width: 0; }
@@ -28,7 +28,7 @@
 .hm-time button { border: 0; background: var(--card); width: 40px; height: 40px; border-radius: 50%; font-size: var(--t-md); cursor: pointer; color: inherit; }
 
 /* Coming up: one list; the row you pick grows into the card */
-.hm-cal { grid-column: 1 / 13; --bg: var(--green); --tile: 64px; }
+.hm-cal { grid-column: 1 / 13; --bg: var(--green); --tile: 52px; }
 .hm-cal .hm-body { padding: var(--s-4) var(--s-4) var(--pad); } /* rows carry 8px of their own */
 .hm-events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
 .hm-events li { position: relative; border-radius: var(--r-l); transition: background .25s, color .25s; }
@@ -125,7 +125,7 @@
 /* ---------- news ---------- */
 /* rows share the calendar's anatomy: a 64px square, then label, title, a line of text; 8px of their own padding.
    A light block: dark green is kept for today's event and the footer. */
-.hm-news { grid-column: 1 / 13; grid-row: 3; --bg: var(--sky); align-self: stretch; --tile: 64px; }
+.hm-news { grid-column: 1 / 13; grid-row: 3; --bg: var(--sky); align-self: stretch; --tile: 52px; }
 .hm-news .hm-body { list-style: none; margin: 0; padding: var(--s-4) var(--s-4) var(--pad); display: grid; gap: var(--s-1); align-content: start; }
 .hm-news li a { display: grid; grid-template-columns: var(--tile) 1fr; gap: var(--s-4); align-items: start; padding: var(--s-2); border-radius: var(--r-l); text-decoration: none; color: inherit; }
 @media (hover: hover) { .hm-news li a:hover { background: rgba(23,38,27,.06); } } /* no fade: it's a button */
@@ -196,7 +196,7 @@
 
 /* header: quiet, so the blocks below lead. Sections are plain words; the current one is a dark green chip,
    the same "you are here" colour as today's row in the calendar. Yellow is the one thing to do, as elsewhere. */
-.site .header { border-bottom: 0; } .site .header-inner { max-width: 1160px; padding: var(--s-4) var(--s-4) var(--s-2); gap: var(--s-6); }
+.site .header { border-bottom: 0; } .site .header-inner { max-width: 1080px; padding: var(--s-4) var(--s-4) var(--s-2); gap: var(--s-6); }
 .site .nav { flex: 0 1 auto; gap: var(--s-1); margin-right: auto; position: relative; }
 .site .nav::before { content: ''; position: absolute; left: 0; top: 0; width: var(--chip-w, 0); height: var(--chip-h, 0); translate: var(--chip-x, 0) var(--chip-y, 0); border-radius: var(--r-m); background: var(--green-deep); opacity: 0; scale: .7; pointer-events: none; }
 .site .nav[data-on="1"]::before { opacity: 1; scale: 1; }

@@ -7,10 +7,10 @@
   --page: #fbf7ef; --card: #fffdf8; --ink: #2a1f1a; --green: #b5d39a; --green-2: #9cc27d; --green-deep: #2d5a36; --yellow: #efc15a; --paper: #efc15a; --brick: #d98566; --plain: #ece4d4; --sky: #cfdde6;
   --soft: color-mix(in srgb, var(--ink) 74%, var(--page));
   /* One scale for the redesigned pages. Six type sizes besides the 16px body, eight gaps, three corners plus the block's. */
-  --t-xs: 13px; --t-sm: 15px; --t-md: 18px; --t-lg: 22px; --t-xl: 28px; --t-2xl: 44px;
+  --t-xs: 12px; --t-sm: 14px; --t-md: 16px; --t-lg: 20px; --t-xl: 24px; --t-2xl: 36px;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
-  --r-s: 6px; --r-m: 14px; --r-l: 22px; --r: 28px;
-  --pad: var(--s-6); /* how far a block's contents sit from its edge */
+  --r-s: 4px; --r-m: 10px; --r-l: 14px; --r: 18px;
+  --pad: var(--s-5); /* how far a block's contents sit from its edge */
   --spring: cubic-bezier(.3,1.25,.5,1);
   /* paper things that sit on a block (the newspaper, the photos) get one flat, hard-edged shadow. Nothing else has a shadow. */
   --lift: 3px 4px 0 rgba(23,38,27,.18);
@@ -60,7 +60,8 @@
 .site .legacy img { border-radius: 14px; }
 
 /* phones: the same scale, with the three largest sizes, the block corner and the block inset stepped down */
-@media (max-width: 560px) { .site { --t-lg: 20px; --t-xl: 24px; --t-2xl: 34px; --r: var(--r-l); --pad: var(--s-4); } }
+/* phones keep larger text and full-size buttons; only the corners follow the desktop */
+@media (max-width: 560px) { .site { --t-xs: 13px; --t-sm: 15px; --t-md: 18px; --t-lg: 20px; --t-xl: 24px; --t-2xl: 34px; --r: var(--r-l); --pad: var(--s-4); } }
 
 /* Zoom: a picture you can tap to see whole (components/Zoom.tsx) */
 .zoom { padding: 0; border: 0; background: none; overflow: hidden; cursor: zoom-in; object-position: center; }
@@ -77,3 +78,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @keyframes lb-in { from { opacity: 0; scale: .97; } }
 @keyframes lb-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox::backdrop { animation: none; } .zoom img { transition: none; } }
+
+/* Desktop is a notch smaller than phones: denser where there's a pointer, full size where there's a thumb. */
+@media (min-width: 561px) and (hover: hover) {
+  .hm-detail-acts a, .hm-now-acts a, .hm-read { min-height: 38px; padding: 0 var(--s-3); font-size: var(--t-sm); }
+  .site .nav a, .hm-edge a, .site .btn.cta { font-size: var(--t-sm); }
+  .hm-edge a { padding-top: var(--s-3); padding-bottom: var(--s-3); }
+}

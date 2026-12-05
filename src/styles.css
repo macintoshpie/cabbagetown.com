@@ -138,7 +138,7 @@ a.card:hover { text-decoration: none; border-color: var(--gold); }
 
 /* footer: one dark object that closes every page. Who runs the site, the sign-up, and the links. Same scale as the home page. */
 .footer { padding: var(--s-8) var(--s-4) var(--s-4); }
-.footer-inner { max-width: 1128px; margin: 0 auto; background: var(--green-deep); color: #fff; border-radius: var(--r); padding: var(--s-8) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8) var(--s-12); align-items: start; }
+.footer-inner { max-width: 1048px; margin: 0 auto; background: var(--green-deep); color: #fff; border-radius: var(--r); padding: var(--s-8) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8) var(--s-12); align-items: start; }
 .footer a { color: inherit; }
 .footer-who strong { font: 700 var(--t-xl)/1.1 var(--head); letter-spacing: var(--head-track); text-transform: var(--head-case); display: block; }
 .footer-who p { margin: var(--s-3) 0 0; font-size: var(--t-sm); opacity: .85; max-width: 46ch; } .footer-who a { text-decoration: underline; text-underline-offset: 3px; }
