@@ -2,7 +2,7 @@
 slug: park-repairs
 title: Request Park Repairs
 section: neighborhood
-summary: How to report a park problem through Atlanta 311 and let the parks committee know.
+summary: "The City of Atlanta Department of Parks & Recreation uses 311 tickets to prioritize repairs and create work orders."
 links:
   - label: Cabbagetown Parks Repair & Maintenance Request
     url: "https://forms.gle/uAoeQzZvNgZ9eyrj6"

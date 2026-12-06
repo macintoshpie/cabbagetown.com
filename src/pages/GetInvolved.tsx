@@ -18,10 +18,10 @@ export default function GetInvolved() {
       <div className="v6-stage">
         <section className="v6-b sc-brick sc-way sc-w7">
           <h2>Give</h2>
-          <p className="sc-text">One fund covers the park, the Community Center, the festivals, and the murals. Tax-deductible.</p>
+          <p className="sc-text">Every contribution helps keep Cabbagetown thriving.</p>
           <div className="v6-acts">
             <a className="v6-btn v6-ink" href={general.url} target="_blank" rel="noreferrer">Give once</a>
-            {focc && <a className="v6-btn" href={focc.url} target="_blank" rel="noreferrer">Become a Friend of Cabbagetown (monthly, from $10)</a>}
+            {focc && <a className="v6-btn" href={focc.url} target="_blank" rel="noreferrer">{focc.label}</a>}
           </div>
           <div className="sc-last">
             <p className="sc-small">Or give to something specific:</p>
@@ -33,7 +33,7 @@ export default function GetInvolved() {
 
         <section className="v6-b sc-green sc-way sc-w5">
           <h2>Vote at CNIA meetings</h2>
-          <p className="sc-text">Live or run a business here? You're already a CNIA member. To vote on zoning, licenses, and officers, file a one-page form a day before the <Link to="/meetings">meeting</Link>. Free, renews each March.</p>
+          <p className="sc-text">All residents and businesses of Cabbagetown are considered members of CNIA, but a membership form shall be required and filed in advance of voting at any meeting.</p>
           {cnia && <div className="v6-acts"><a className="v6-btn" href={cnia.url} target="_blank" rel="noreferrer">Register to vote</a></div>}
         </section>
 

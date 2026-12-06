@@ -2,7 +2,7 @@
 slug: transit
 title: Transit and Getting Around
 section: neighborhood
-summary: MARTA, the transportation committee, and the studies that shape the streets.
+summary: "King Memorial is on the Blue and Green Line. This station has MARTA bus service and ‘Kiss & Ride’ parking."
 links:
   - label: 2017 Study
     url: "https://drive.google.com/open?id=1bQ-ndVzZhYhGKW8XAuGeP-hVBj30uMnr"

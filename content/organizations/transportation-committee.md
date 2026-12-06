@@ -4,7 +4,7 @@ name: Cabbagetown/Reynoldstown Transportation Committee
 shortName: CRTC
 kind: committee
 parent: cnia
-blurb: "Transportation and mobility for both neighborhoods: bike lanes, road diets, MARTA, and the DRIVE studies."
+blurb: "The Cabbagetown/Reynoldstown Transportation Committee was formed to address issues of transportation and mobility in both neighborhoods"
 meetingCadence: 1st Thursday of each month
 meetingKind: meeting
 defaultPlace: 97-estoria

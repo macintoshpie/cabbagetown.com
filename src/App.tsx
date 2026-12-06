@@ -37,13 +37,12 @@ export default function App() {
           <Route path="/organizations" element={<Navigate to="/meetings" replace />} />
           <Route path="/organizations/:slug" element={<OrganizationPage />} />
           <Route path="/meetings" element={<Meetings />} />
-          <Route path="/agendas" element={<Archive kind="agenda" title="CNIA meeting agendas" intro="Agendas and presenter notes for the monthly CNIA meeting, newest first." />} />
-          <Route path="/newspaper" element={<Archive kind="issue" title="Cabbagetown Neighbor" intro="The neighborhood's monthly newspaper. Every issue since 1993 as a PDF." />} />
+          <Route path="/agendas" element={<Archive kind="agenda" title="CNIA meeting agendas" intro="" />} />
+          <Route path="/newspaper" element={<Archive kind="issue" title="Cabbagetown Neighbor" intro="The neighborhood’s monthly newspaper is now available for digital download." />} />
           <Route path="/posts/:slug" element={<PostPage />} />
           <Route path="/news" element={<News />} />
           <Route path="/neighborhood" element={<Neighborhood />} />
           <Route path="/neighborhood/:slug" element={<ContentPage />} />
-          <Route path="/about" element={<ContentPage slug="about" />} />
           <Route path="/get-involved" element={<GetInvolved />} />
           {['/give', '/join', '/volunteer'].map(p => <Route key={p} path={p} element={<Navigate to="/get-involved" replace />} />)}
           <Route path="/:slug" element={<ProgramPage />} />

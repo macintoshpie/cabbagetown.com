@@ -2,7 +2,7 @@
 slug: park
 title: Cabbagetown Park
 section: neighborhood
-summary: How neighbors turned a closed school lot into a park, and what is there now.
+summary: "In 1981, the Grant Park Primary School closed its doors for the last time. The school occupied 3.5 acres in the heart of Cabbagetown."
 links: []
 sourcePages:
   - /park

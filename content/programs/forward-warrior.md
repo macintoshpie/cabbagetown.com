@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cabbagetown-initiative
 partners: ""
-summary: "One Saturday each September, dozens of artists paint the walls along Wylie Street live, with music, food, and kids' activities. The street closes; no parking, come by foot, bike, or MARTA."
+summary: "Forward Warrior is an annual arts event in Atlanta, made possible by the courageous support of the Cabbagetown Initiative 501c3 and generous contributions from people like you!"
 hero: ""
 links:
   - label: Give to public art
@@ -23,7 +23,7 @@ links:
 firstYear: 2011
 featured: false
 faq: []
-usually: "One Saturday each September"
+usually: "save the date: September 10-12, 2027"
 ---
 
 *thanks so much, everybody. we’ll be back next year!*

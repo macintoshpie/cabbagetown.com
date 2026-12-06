@@ -109,7 +109,7 @@ export function ProgramCard({ p }: { p: Program }) {
     <Link to={`/programs/${p.slug}`} className="card program-card">
       <div className="card-kicker">{p.kind === 'project' ? `Project · ${p.status}` : 'Event series'}</div>
       <h3>{p.name}</h3>
-      <p>{p.summary}</p>
+      {p.summary && <p>{p.summary}</p>}
     </Link>
   )
 }

@@ -238,7 +238,7 @@ function RightNow() {
             <Link className="v6-proj-pic" to={programHref(p)} tabIndex={-1} aria-hidden>{p.hero && <img src={p.hero} alt="" />}</Link>
             <div className="v6-proj-words">
               <h3><Link to={programHref(p)}>{p.name}</Link></h3>
-              <p>{p.summary}</p>
+              {p.summary && <p>{p.summary}</p>}
             </div>
           </section>
         )

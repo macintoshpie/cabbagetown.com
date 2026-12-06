@@ -4,7 +4,7 @@ name: Friends of Cabbagetown Conservancy
 shortName: FOCC
 kind: conservancy
 parent: null
-blurb: Sustaining members who fund the parks, murals, festivals, gardens, and gathering spaces. Monthly or annual tiers from $10 a month.
+blurb: "Membership supports our parks, community center, and mural wall."
 meetingCadence: ""
 meetingKind: ""
 defaultPlace: null

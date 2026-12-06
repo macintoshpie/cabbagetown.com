@@ -27,7 +27,6 @@ export interface Event {
 
 export interface Home {
   archive: { image: string; caption: string; credit?: string; link: string; linkLabel: string }[]
-  openCalls: { who: string; what: string; link: string; months?: number[] }[]
   resources: { label: string; link: string }[]
   /** What and where Cabbagetown is, in the old site's own words. */
   intro?: string

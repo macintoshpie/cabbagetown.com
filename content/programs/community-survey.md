@@ -5,7 +5,7 @@ kind: project
 status: archived
 organization: cnia
 partners: ""
-summary: The 2025 neighborhood survey. Closed March 1, 2025; selected graphs, take-aways, and written answers are published.
+summary: "This survey is produced by unified Cabbagetown USA, a collaboration between CI & CNIA (Cabbagetown Neighborhood Improvement Association)."
 hero: ""
 links: []
 firstYear: 2025

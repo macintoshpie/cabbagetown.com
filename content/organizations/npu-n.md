@@ -4,7 +4,7 @@ name: NPU-N
 shortName: NPU-N
 kind: partner
 parent: cnia
-blurb: Neighborhood Planning Unit N, where Cabbagetown and neighboring areas advise the City on zoning and licenses. CNIA sends a representative.
+blurb: ""
 meetingCadence: 4th Thursday of each month
 meetingKind: meeting
 defaultPlace: online

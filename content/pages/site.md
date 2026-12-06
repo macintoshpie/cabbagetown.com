@@ -17,5 +17,3 @@ links:
     url: "https://lp.constantcontactpages.com/su/cabbagetown"
     kind: newsletter
 ---
-
-Cabbagetown Neighborhood Improvement Association · Cabbagetown Initiative (501c3) · Friends of Cabbagetown Conservancy

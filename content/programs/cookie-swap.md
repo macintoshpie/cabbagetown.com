@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cnia
 partners: ""
-summary: December cookie swap with CNIA and the Friends.
+summary: "Bring at least a dozen cookies. Share and swap."
 hero: ""
 links:
   - label: friends@cabbagetown.com

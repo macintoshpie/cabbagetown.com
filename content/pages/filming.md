@@ -2,7 +2,7 @@
 slug: filming
 title: Filming in Cabbagetown
 section: neighborhood
-summary: Location rentals, the community center as a base camp, rates and contact.
+summary: "Our progressive & proactive neighborhood organization assists with communications, traffic/parking maps, and seamless impact planning."
 links:
   - label: RENTAL RATES
     url: "https://cabbagetown.com/s/2024-Community-Center-Rental-Rates-v3.pdf"

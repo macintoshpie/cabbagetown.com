@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cabbagetown-initiative
 partners: ""
-summary: Rotating mural squares on the Stacks lofts wall at 101 Carroll Street. New rounds go up in April, August, and December, each with a guest curator. First-time muralists welcome.
+summary: "The Stacks Squares Mural Project is a rotating mural project."
 hero: "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1611665081083-L2280WHIV8BPYN7G1KXQ/squares07top.jpg?format=1000w"
 links:
   - label: Artist application (open all year)
@@ -20,7 +20,7 @@ links:
 firstYear: 2019
 featured: false
 faq: []
-usually: "New rounds in April, August, and December"
+usually: "Art rotates: April, August, & December"
 ---
 
 [DONATE TODAY!](https://cabbagetown.fillout.com/t/qmpaBLwmaius)

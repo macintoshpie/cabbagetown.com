@@ -2,7 +2,7 @@
 slug: community-center
 title: Cabbagetown Community Center
 section: neighborhood
-summary: 177 Estoria Street SE. Meeting space, rentals, and the home of most neighborhood meetings.
+summary: "Cabbagetown Community Center is a cute and comfy meeting space near Cabbagetown Park."
 links:
   - label: COMMUNITY CENTER RENTAL RATES 2024
     url: "https://cabbagetown.com/s/2024-Community-Center-Rental-Rates-v3-hxsz.pdf"

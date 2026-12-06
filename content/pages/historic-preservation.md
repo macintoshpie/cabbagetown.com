@@ -2,7 +2,7 @@
 slug: historic-preservation
 title: Historic Preservation and Land Use
 section: neighborhood
-summary: Cabbagetown is a City of Atlanta historic district. What that governs, how to apply, and who to ask.
+summary: "In 1979, the neighborhood was the first to be designated a Landmark District by the City of Atlanta."
 links:
   - label: Map of Contributing Structures
     url: "https://cabbagetown.com/s/Cabbagetown-Landmark-District-Contributing-map.pdf"

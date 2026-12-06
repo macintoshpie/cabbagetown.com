@@ -4,8 +4,8 @@ name: Chomp & Stomp Chili Cook-off and Bluegrass Festival
 kind: series
 status: active
 organization: cabbagetown-initiative
-partners: Chomp & Stomp Inc.
-summary: "The first Saturday in November. Chili, bluegrass, a 5K, and the whole neighborhood in the street. The festival has its own site; this page is the neighborhood's door to it."
+partners: ""
+summary: "Cabbagetown’s biggest fundraiser of the year is the first Saturday in November."
 hero: ""
 links:
   - label: "Official site: chompandstomp.com"
@@ -20,7 +20,7 @@ links:
 firstYear: 2002
 featured: true
 faq: []
-usually: "The first Saturday in November"
+usually: "first Saturday in November"
 ---
 
 # Visit the official site: [www.chompandstomp.com](http://chompandstomp.com)

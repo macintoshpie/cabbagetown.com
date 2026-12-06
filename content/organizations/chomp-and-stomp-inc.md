@@ -4,7 +4,7 @@ name: Chomp & Stomp
 shortName: Chomp & Stomp
 kind: partner
 parent: null
-blurb: The chili cook-off and bluegrass festival, run with its own volunteer organization and website.
+blurb: "Organized by the Cabbagetown Initiative, Chomp & Stomp raises funds for our neighborhood parks, green spaces, and the Cabbagetown Community Center!"
 meetingCadence: ""
 meetingKind: ""
 defaultPlace: null

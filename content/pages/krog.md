@@ -2,7 +2,7 @@
 slug: krog
 title: Krog Street Tunnel
 section: neighborhood
-summary: "All things Krog: the murals, the pocket park, the businesses, the history."
+summary: "Cabbagetown is dedicated to preserving an uninterrupted, all-hours, all-access pedestrian and bike route through Krog at all times."
 links:
   - label: ”Cabbagetown makes a place for people (and scooters)” by Tho
     url: "https://cabbagetown.com/s/Axios-Atlanta.pdf"

@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cnia
 partners: ""
-summary: Board games and bingo at the Community Center. Bring a game, bring a neighbor.
+summary: "Come enjoy the community. Bring family and friends."
 hero: ""
 links: []
 firstYear: 2024

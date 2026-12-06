@@ -18,7 +18,7 @@ export default function Neighborhood() {
   const building = programs.filter(p => p.kind === 'project' && p.status === 'active')
   const know = [
     ...(KNOW.map(page).filter(Boolean) as NonNullable<ReturnType<typeof page>>[]).map(p => ({ to: `/neighborhood/${p.slug}`, title: p.title, summary: p.summary })),
-    { to: '/newspaper', title: 'Cabbagetown Neighbor', summary: 'The monthly paper, every issue since 1993.' },
+    { to: '/newspaper', title: 'Cabbagetown Neighbor', summary: 'The neighborhood’s monthly newspaper is now available for digital download.' },
   ]
 
   return (
@@ -34,7 +34,7 @@ export default function Neighborhood() {
               <div className="nb-pic">{p.hero && <img src={p.hero} alt="" />}</div>
               <div className="nb-words">
                 <h3><Link className="nb-go" to={p.to}>{p.title}</Link></h3>
-                <p>{p.summary}</p>
+                {p.summary && <p>{p.summary}</p>}
               </div>
             </li>
           ))}
@@ -51,7 +51,7 @@ export default function Neighborhood() {
                   <Link className="v6-proj-pic" to={programHref(p)} tabIndex={-1} aria-hidden>{p.hero && <img src={p.hero} alt="" />}</Link>
                   <div className="v6-proj-words">
                     <h3><Link to={programHref(p)}>{p.name}</Link></h3>
-                    <p>{p.summary}</p>
+                    {p.summary && <p>{p.summary}</p>}
                   </div>
                 </article>
               )
@@ -64,7 +64,7 @@ export default function Neighborhood() {
         <h2 className="nb-h">Good to know</h2>
         <div className="v6-b nb-know">
           <ul className="nb-list">
-            {know.map(k => <li key={k.to}><Link to={k.to}><b>{k.title}</b><span>{k.summary}</span></Link></li>)}
+            {know.map(k => <li key={k.to}><Link to={k.to}><b>{k.title}</b>{k.summary && <span>{k.summary}</span>}</Link></li>)}
           </ul>
         </div>
       </section>

@@ -6,15 +6,6 @@ import './home-blocks.css'
 import './links.css'
 import './sections.css'
 
-const WHO: Record<string, string> = {
-  cnia: 'Zoning, permits, licenses, neighborhood business. Everyone who lives here is a member.',
-  'cabbagetown-initiative': 'The nonprofit behind the park, the Community Center, the festivals, and public art.',
-  focc: "Cabbagetown Initiative's monthly donors.",
-  hplu: 'Reviews renovation and building projects in the historic district.',
-  'transportation-committee': 'Streets, bike lanes, MARTA.',
-  'npu-n': "The City's planning unit for this part of Atlanta.",
-}
-
 const ymd = (iso: string) => fmtDate(iso, { year: 'numeric', month: '2-digit', day: '2-digit' })
 const daysAway = (iso: string) => {
   const d = (x: string) => { const [m, dd, y] = ymd(x).split('/').map(Number); return Date.UTC(y, m - 1, dd) }
@@ -84,7 +75,7 @@ export default function Meetings() {
                 <Link to={`/organizations/${o.slug}`}>
                   {o.meetingCadence && <small>{o.meetingCadence}</small>}
                   <b>{o.name.replace('Cabbagetown/Reynoldstown ', '')}</b>
-                  {WHO[o.slug] && <i>{WHO[o.slug]}</i>}
+                  {o.blurb && <i>{o.blurb}</i>}
                 </Link>
               </li>
             ))}

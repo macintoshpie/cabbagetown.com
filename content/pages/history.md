@@ -2,7 +2,7 @@
 slug: history
 title: A Brief History of Cabbagetown
 section: neighborhood
-summary: How a mill village became the neighborhood, and where the name came from.
+summary: "Cabbagetown, Georgia is an historic neighborhood (listed on the U.S. National Register of Historic Places) and one of Atlanta’s oldest industrial settlements."
 links: []
 sourcePages:
   - /history

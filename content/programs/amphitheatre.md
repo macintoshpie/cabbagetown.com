@@ -4,8 +4,8 @@ name: Joyce Brookshire Memorial Amphitheatre
 kind: project
 status: active
 organization: cabbagetown-initiative
-partners: Friends of Cabbagetown Conservancy
-summary: A permanent outdoor stage in Cabbagetown Park, named for the Cabbagetown singer and songwriter. Ground broke June 9, 2026; construction updates are posted weekly.
+partners: ""
+summary: "Help us build a permanent outdoor stage right here in Cabbagetown Park dedicated to Joyce Brookshire!"
 hero: ""
 links:
   - label: Quick donation

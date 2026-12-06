@@ -35,7 +35,7 @@ export default function ContentPage({ slug: fixed }: { slug?: string }) {
                 <section className="v6-b dt-proj" key={pr.slug}>
                   {active && <div className="v6-label">In progress</div>}
                   <h2>{active ? <Link className="dt-go" to={programHref(pr)}>{pr.name}</Link> : pr.name}</h2>
-                  <p>{pr.summary}</p>
+                  {pr.summary && <p>{pr.summary}</p>}
                   {active && latest && <p>Latest: <Link className="dt-in" to={`/posts/${latest.slug}`}>{latest.title}</Link></p>}
                   {active && give && <div className="v6-acts dt-acts"><a className="v6-btn v6-ink" href={give.url} target="_blank" rel="noreferrer">{give.label}</a></div>}
                 </section>

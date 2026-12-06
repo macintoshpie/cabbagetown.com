@@ -1,39 +1,39 @@
 {
-  "_about": "Hand-curated home page content. 'archive' is the photo stack on the home page, newest first; captions are the gallery's own label on the old site. 'openCalls' shows only items whose months include the current month (1-12; omit for all year). Images can be a URL or 'page:<slug>' / 'program:<slug>' to borrow that record's hero.",
+  "_about": "Hand-curated home page content. 'archive' is the photo stack on the home page, newest first; captions are the heading or caption the old site puts with that photo. Images can be a URL or 'page:<slug>' / 'program:<slug>' to borrow that record's hero.",
   "archive": [
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1794186681979-Q7KATFFFFHV712H9BWFT/IMG_5980.JPG?format=1000w",
-      "caption": "Chomp & Stomp kids' tent, November 2026",
+      "caption": "Chomp and Stomp Kid’s Tent",
       "link": "/playscapes",
       "linkLabel": "Playscapes"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1788747213984-3B3XE5JYNV690F5X75Z5/2D7A6000.jpg?format=1000w",
-      "caption": "Sunset Social, August 2026",
+      "caption": "Sunset Social Silent Auction",
       "link": "/playscapes",
       "linkLabel": "Playscapes"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1788747151791-UZVAVMBW8H1BEYA64BJ7/2D7A5978.jpg?format=1000w",
-      "caption": "Sunset Social, August 2026",
+      "caption": "Sunset Social Silent Auction",
       "link": "/playscapes",
       "linkLabel": "Playscapes"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/65b275de-a089-421a-bed2-56553768b6ca/JBMA+Groundbreaking+2026-06-09.jpg?format=1000w",
-      "caption": "Amphitheatre groundbreaking, June 9, 2026",
+      "caption": "GROUND BREAKING CEREMONY June 9th 2026 at 6pm (Cabbagetown Park)",
       "link": "/amphitheatre",
       "linkLabel": "The amphitheatre"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1772070596534-7CC7H5KNH2MIRW5OEQIB/IMG_2027.jpeg?format=1000w",
-      "caption": "Kids Fun Run, February 2026",
+      "caption": "Cabbagetown Kid’s Fun Run",
       "link": "/playscapes",
       "linkLabel": "Playscapes"
     },
     {
       "image": "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1772070592398-FY3NFUF2W8CMZ0NBINR0/IMG_7088.jpeg?format=1000w",
-      "caption": "Kids Fun Run, February 2026",
+      "caption": "Cabbagetown Kid’s Fun Run",
       "link": "/playscapes",
       "linkLabel": "Playscapes"
     },
@@ -48,58 +48,6 @@
       "caption": "A view of the neighborhood from the 1970s. Courtesy John Spink, AJC",
       "link": "/neighborhood/history",
       "linkLabel": "A brief history"
-    }
-  ],
-  "openCalls": [
-    {
-      "who": "Muralists",
-      "what": "Paint a square on the Stacks wall. New rounds in April, August and December; first-timers welcome.",
-      "link": "/programs/stacks-squares"
-    },
-    {
-      "who": "Bands and musicians",
-      "what": "Play a free show in the park, or a winter show indoors at 177 Estoria.",
-      "link": "/programs/concert-series"
-    },
-    {
-      "who": "Bakers and vendors",
-      "what": "Sell at the spring Bake Sale in Esther Peachy Lefevre Park.",
-      "link": "/programs/bake-sale",
-      "months": [
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "who": "Wall artists",
-      "what": "Apply to paint Wylie Street at Forward Warrior in September.",
-      "link": "/programs/forward-warrior",
-      "months": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ]
-    },
-    {
-      "who": "Poets",
-      "what": "Pick a mural, write a poem, and enter the Words on Wylie contest.",
-      "link": "/programs/words-on-wylie",
-      "months": [
-        6,
-        7,
-        8,
-        9
-      ]
-    },
-    {
-      "who": "Anyone with supplies",
-      "what": "The Community Center keeps a wishlist of things it needs.",
-      "link": "/neighborhood/wishlist"
     }
   ],
   "resources": [
@@ -128,7 +76,7 @@
       "link": "/neighborhood/transit"
     }
   ],
-  "intro": "Cabbagetown is a neighborhood on the east side of Atlanta, Georgia, United States, abutting historic Oakland Cemetery. It includes the Cabbagetown District, a historic district listed on the U.S. National Register of Historic Places.",
+  "intro": "Cabbagetown, Georgia is an historic neighborhood (listed on the U.S. National Register of Historic Places) and one of Atlanta’s oldest industrial settlements.",
   "calendars": [
     {
       "label": "Social events",

@@ -4,8 +4,8 @@ name: Playscapes at Cabbagetown Park
 kind: project
 status: active
 organization: cabbagetown-initiative
-partners: Park Pride
-summary: New shade, a new playground, and a stronger connection between the Community Center and the park. In design with Park Pride; fundraising now.
+partners: ""
+summary: "In 2024, Cabbagetown parents and neighbors began planning improvements to the park’s gathering spaces and playscapes."
 hero: "https://images.squarespace-cdn.com/content/v1/5c6b689e8d9740541892fff5/1794186681970-5VCDYYZ6RXM3Q00N2DZX/IMG_0288.JPG?format=1000w"
 links:
   - label: Give to Playscapes

@@ -4,7 +4,7 @@ name: Cabbagetown Initiative
 shortName: Cabbagetown Initiative
 kind: nonprofit
 parent: null
-blurb: "The 501(c)(3). Built and runs Cabbagetown Park and the Community Center, and produces the neighborhood's festivals, concerts, and public art."
+blurb: "Currently the CICDC, in cooperation with the City of Atlanta, maintains the Cabbagetown Community Center, the Cabbagetown Park, and the Cabbagetown Community Garden."
 meetingCadence: "1st Monday of each month, 7:00pm"
 meetingKind: meeting
 defaultPlace: community-center

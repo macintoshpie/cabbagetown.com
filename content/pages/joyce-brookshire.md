@@ -2,7 +2,7 @@
 slug: joyce-brookshire
 title: Joyce Brookshire
 section: neighborhood
-summary: The singer and songwriter the amphitheatre is named for.
+summary: "Joyce Brookshire was a talented and beloved singer-songwriter from Cabbagetown."
 links: []
 sourcePages:
   - /joyce

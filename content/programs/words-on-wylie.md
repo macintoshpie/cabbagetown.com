@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cabbagetown-initiative
 partners: ""
-summary: "A free evening of poetry read in front of the Wylie Street murals, the night before Forward Warrior. Includes a poetry contest: pick a mural, write a poem."
+summary: "By bringing together two artistic mediums, visual art and spoken word, this project creates a space for inclusion, connection, and cultural awareness within our city."
 hero: ""
 links:
   - label: Enter the poetry contest
@@ -17,7 +17,7 @@ links:
 firstYear: 2023
 featured: false
 faq: []
-usually: "The night before Forward Warrior"
+usually: ""
 ---
 
 # WORDS ON WYLIE 2026 Friday, September 18th @ 8pm \*FREE\*

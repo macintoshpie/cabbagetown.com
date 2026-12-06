@@ -71,14 +71,14 @@ export default function Layout() {
             <strong>Cabbagetown, Atlanta</strong>
             {home.intro && <p>{home.intro}</p>}
             <p>
-              This site is shared by {shared.map((o, i) => (
+              {shared.map((o, i) => (
                 <span key={o.slug}>{i > 0 && (i === shared.length - 1 ? ' and ' : ', ')}<Link to={`/organizations/${o.slug}`}>{o.name}</Link></span>
               ))}. <Link to="/meetings">Who does what</Link>
             </p>
           </div>
           <div className="footer-do">
             {newsletter && (
-              <div className="footer-signup"><span>Get the paper and meeting reminders by email.</span><a href={newsletter.url} target="_blank" rel="noreferrer">Sign up</a></div>
+              <div className="footer-signup"><span>Enter your email address to receive news and updates from the CNIA.</span><a href={newsletter.url} target="_blank" rel="noreferrer">Sign up</a></div>
             )}
             <ul className="footer-links footer-nav">
               {NAV.map(n => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}

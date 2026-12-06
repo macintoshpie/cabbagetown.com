@@ -2,7 +2,7 @@
 slug: wishlist
 title: Community Center Wishlist
 section: get-involved
-summary: Supplies and gently used items that keep the community center running.
+summary: "Help stock the Cabbagetown Community Center."
 links: []
 sourcePages:
   - /wishlist

@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cabbagetown-initiative
 partners: ""
-summary: Free, all-ages shows in Cabbagetown Park and winter shows indoors at 177 Estoria. Volunteer-run, and the main fundraiser for the Brookshire Amphitheatre.
+summary: "Cabbagetown Concert Series features free outdoor shows in the Spring & Fall."
 hero: ""
 links:
   - label: Tickets for indoor shows
@@ -26,7 +26,7 @@ links:
 firstYear: 2018
 featured: true
 faq: []
-usually: "Spring through fall"
+usually: "Spring & Fall"
 ---
 
 [SUPPORT FREE MUSIC](https://cabbagetown.com/concerts#donate)

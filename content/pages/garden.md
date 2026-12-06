@@ -2,7 +2,7 @@
 slug: garden
 title: Community Garden
 section: neighborhood
-summary: Plots, dues, waiver, and how to get involved.
+summary: "The Garden was completed in the summer of 2010 and is located at 162 Berean Avenue."
 links:
   - label: Vegetable Calendar
     url: "https://cabbagetown.com/s/VegetableGardenCalendar.pdf"

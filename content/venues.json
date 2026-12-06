@@ -8,7 +8,7 @@
  {
   "slug": "cabbagetown-park",
   "name": "Cabbagetown Park",
-  "address": "Kirkwood Ave SE at Estoria St SE",
+  "address": "",
   "page": "park"
  },
  {
@@ -20,13 +20,13 @@
  {
   "slug": "community-garden",
   "name": "Cabbagetown Community Garden",
-  "address": "Cabbagetown Park",
+  "address": "162 Berean Avenue",
   "page": "garden"
  },
  {
   "slug": "krog-tunnel",
   "name": "Krog Street Tunnel",
-  "address": "Krog St SE at Wylie St SE",
+  "address": "",
   "page": "krog"
  },
  {

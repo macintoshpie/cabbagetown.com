@@ -4,7 +4,7 @@ name: Historic Preservation and Land Use Committee
 shortName: HPLU
 kind: committee
 parent: cnia
-blurb: Reviews projects in the historic district before they go to the Urban Design Commission, and helps neighbors through the process.
+blurb: "We take an active role in reviewing all development proposals for Cabbagetown."
 meetingCadence: "3rd Wednesday of each month, 7:00pm"
 meetingKind: meeting
 defaultPlace: community-center

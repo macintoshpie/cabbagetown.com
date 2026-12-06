@@ -52,9 +52,9 @@ export default function OrganizationPage() {
 
   return (
     <div className="hm hv6 pg-sec">
-      <div className="sc-kicker">{parent ? <>Committee of <Link to={`/organizations/${parent.slug}`}>{parent.shortName}</Link></> : o.kind}</div>
+      <div className="sc-kicker">{parent && o.kind === 'committee' ? <>Committee of <Link to={`/organizations/${parent.slug}`}>{parent.shortName}</Link></> : o.kind}</div>
       <h1 className="sc-title">{o.name}</h1>
-      <p className="sc-lede">{o.blurb}</p>
+      {o.blurb && <p className="sc-lede">{o.blurb}</p>}
       {links.length > 0 && (
         <div className="v6-acts sc-toplinks">
           {links.map(l => l.url.startsWith('/')

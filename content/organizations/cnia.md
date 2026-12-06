@@ -4,7 +4,7 @@ name: Cabbagetown Neighborhood Improvement Association
 shortName: CNIA
 kind: association
 parent: null
-blurb: The civic association. Every resident and business is a member; it meets monthly and speaks for the neighborhood on zoning, planning, and city matters.
+blurb: "All residents and businesses of Cabbagetown are considered members of CNIA, but a membership form shall be required and filed in advance of voting at any meeting."
 meetingCadence: "2nd Tuesday of each month, 7:00pm"
 meetingKind: meeting
 defaultPlace: community-center

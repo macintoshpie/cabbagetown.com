@@ -5,7 +5,7 @@ kind: series
 status: active
 organization: cabbagetown-initiative
 partners: ""
-summary: A spring weekend of baked goods, a cupcake bake-off with celebrity judges, live music, and Stacks Squares murals, in Esther Peachy Lefevre Park. Free to attend; a fundraiser for the amphitheatre.
+summary: "a fundraiser for Joyce Brookshire Memorial Amphitheatre"
 hero: ""
 links:
   - label: Vendor and baker application
@@ -17,7 +17,7 @@ links:
 firstYear: 2024
 featured: false
 faq: []
-usually: "April"
+usually: ""
 ---
 
 # CABBAGETOWN BAKE SALE
